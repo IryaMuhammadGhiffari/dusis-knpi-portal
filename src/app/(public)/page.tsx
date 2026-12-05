@@ -280,8 +280,12 @@ export default function HomePage() {
               Program DUSIS &amp; KNPI Goes to School Pasirjambu diselenggarakan oleh pengurus KNPI
               yang berkomitmen mendorong lingkungan sekolah yang aman dan bebas perundungan.
             </p>
+          <p className="mt-4 inline-flex items-center gap-3 text-base font-bold tracking-wide text-brand-700 sm:text-lg">
+            <span className="h-0.5 w-8 rounded-full bg-amber-400" aria-hidden="true" />
+            <span className="whitespace-nowrap">Bergerak, Berdampak Bersama</span>
+          </p>
           </div>
-          <div className="mt-8 grid gap-6 sm:grid-cols-2">
+          <div className="mx-auto mt-8 grid max-w-[560px] grid-cols-1 gap-6 sm:grid-cols-2">
             {pengurus.map((person) => (
               <PengurusCard key={person.role} person={person} />
             ))}

@@ -236,7 +236,7 @@
 .float-slow { animation: floatSlow 8s ease-in-out infinite; }
 .float-slow-2 { animation: floatSlow2 10s ease-in-out infinite; }
 
-/* gentle fade for page sections like slogan */
+/* gentle fade for page sections */
 .fade-in {
   opacity: 0;
   animation: fadeIn 600ms ease forwards;

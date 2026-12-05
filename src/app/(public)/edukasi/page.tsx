@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BULLYING_TYPES, BULLYING_TYPE_LABELS } from "@/lib/constants";
 import { EmergencyCallout } from "@/components/emergency-callout";
-import { SloganBanner } from "@/components/slogan-banner";
 
 export const metadata: Metadata = {
   title: "Edukasi Anti-Bullying",
@@ -63,8 +62,6 @@ export default function EdukasiPage() {
             </Link>
           </div>
         </div>
-
-        <SloganBanner />
 
         <section className="mt-10" data-reveal>
           <h2 className="text-2xl font-bold tracking-tight text-slate-900">
