@@ -2,7 +2,7 @@
   "name": "dusis-knpi-portal",
   "version": "1.0.0",
   "private": true,
-  "description": "DUSIS & KNPI Goes to School Portal - DPK KNPI Kecamatan Pasirjambu",
+  "description": "DUSIS & KNPI Pasirjambu Goes to School Portal - PK KNPI Kecamatan Pasirjambu",
   "engines": {
     "node": ">=22.5.0"
   },

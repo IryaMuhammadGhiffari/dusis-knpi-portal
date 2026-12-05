@@ -1,4 +1,4 @@
--- DUSIS & KNPI Goes to School Portal
+-- DUSIS & KNPI Pasirjambu Goes to School Portal
 -- Skema awal PostgreSQL: sekolah, pengguna, laporan, riwayat, kuesioner, sesi, audit.
 
 CREATE TABLE IF NOT EXISTS schools (
@@ -42,7 +42,7 @@ CREATE TABLE IF NOT EXISTS reports (
   ticket_hash TEXT NOT NULL UNIQUE,
   ticket_hint TEXT NOT NULL,
   school_id INTEGER REFERENCES schools (id) ON DELETE SET NULL,
-  is_anonymous INTEGER NOT NULL DEFAULT 1 CHECK (is_anonymous IN (0, 1)),
+  is_anonymous INTEGER NOT NULL DEFAULT 0 CHECK (is_anonymous IN (0, 1)),
   reporter_name_enc TEXT,
   contact_enc TEXT,
   bullying_type TEXT NOT NULL
@@ -51,6 +51,7 @@ CREATE TABLE IF NOT EXISTS reports (
   incident_time TEXT,
   location TEXT,
   description TEXT NOT NULL,
+  evidence_note TEXT,
   status TEXT NOT NULL DEFAULT 'baru'
     CHECK (status IN ('baru', 'dalam_pemeriksaan', 'dirujuk', 'selesai')),
   initial_review TEXT,

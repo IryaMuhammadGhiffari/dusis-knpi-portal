@@ -5,9 +5,9 @@ export function PublicFooter() {
     <footer className="mt-16 border-t border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
       <div className="container-page grid gap-8 py-10 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <p className="text-sm font-black tracking-tight text-slate-900 dark:text-slate-100">DUSIS &amp; KNPI Goes to School</p>
+          <p className="text-sm font-black tracking-tight text-slate-900 dark:text-slate-100">DUSIS &amp; KNPI Pasirjambu Goes to School</p>
           <p className="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
-            Program DPK KNPI Kecamatan Pasirjambu untuk mendukung sekolah aman, bebas perundungan,
+            Program PK KNPI Kecamatan Pasirjambu untuk mendukung sekolah aman, bebas perundungan,
             dan ramah bagi semua siswa.
           </p>
         </div>
@@ -66,7 +66,7 @@ export function PublicFooter() {
       </div>
       <div className="border-t border-slate-100 py-4 dark:border-slate-800">
         <div className="container-page flex flex-col gap-1 text-xs text-slate-500 dark:text-slate-400 sm:flex-row sm:items-center sm:justify-between">
-          <p>DPK KNPI Kecamatan Pasirjambu &middot; Portal DUSIS</p>
+          <p>PK KNPI Kecamatan Pasirjambu &middot; Portal DUSIS</p>
           <p>Data pelapor dilindungi. Akses laporan dibatasi sesuai peran.</p>
         </div>
       </div>

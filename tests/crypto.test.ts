@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+﻿import { describe, expect, it } from "vitest";
 import {
   decryptSecret,
   encryptSecret,
@@ -30,7 +30,7 @@ describe("enkripsi data sensitif", () => {
   });
 });
 
-describe("tiket anonim", () => {
+describe("tiket laporan", () => {
   it("membuat tiket dengan format yang valid", () => {
     const ticket = generateTicket();
     expect(isValidTicket(ticket)).toBe(true);
@@ -52,3 +52,4 @@ describe("tiket anonim", () => {
     expect(sha256Hex("DUS-AB12-CD34")).not.toBe(sha256Hex("DUS-AB12-CD35"));
   });
 });
+

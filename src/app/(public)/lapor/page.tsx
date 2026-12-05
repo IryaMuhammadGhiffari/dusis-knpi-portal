@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Lapor Perundungan",
   description:
-    "Form pengaduan perundungan DUSIS. Bisa anonim, aman, dan tanpa akun untuk siswa sekolah sasaran di Kecamatan Pasirjambu.",
+    "Form pengaduan perundungan DUSIS. Tanpa akun, identitas dirahasiakan, dan aman untuk siswa sekolah sasaran di Kecamatan Pasirjambu.",
 };
 
 export default async function LaporPage({
@@ -42,15 +42,15 @@ export default async function LaporPage({
             Ceritakan, kami dengarkan.
           </h1>
           <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
-            Isi form ini dengan tenang. Kamu bisa memilih mode anonim, tidak perlu membuat akun,
-            dan tidak wajib mengisi kontak. Tim DUSIS akan menindaklanjuti sesuai kewenangannya.
+            Isi form ini dengan tenang. Tanpa perlu membuat akun. Nama dan kontak wajib diisi agar
+            Tim DUSIS dapat menindaklanjuti laporan, namun identitasmu tetap dirahasiakan.
           </p>
         </div>
 
         <div className="mt-5 grid gap-3 sm:grid-cols-3">
           <div className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-3 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
-            <strong className="block text-slate-900 dark:text-slate-100">Bisa anonim</strong>
-            Nama tidak diminta.
+            <strong className="block text-slate-900 dark:text-slate-100">Identitas dirahasiakan</strong>
+            Hanya Tim DUSIS berwenang yang dapat melihatnya.
           </div>
           <div className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-3 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
             <strong className="block text-slate-900 dark:text-slate-100">Data terlindungi</strong>

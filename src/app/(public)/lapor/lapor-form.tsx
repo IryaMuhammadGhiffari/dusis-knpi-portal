@@ -24,7 +24,6 @@ export function LaporForm({
   preselectedSlug?: string;
 }) {
   const [state, formAction, pending] = useActionState(submitReportAction, initialState);
-  const [anonymous, setAnonymous] = useState(true);
   const [descriptionLength, setDescriptionLength] = useState(0);
 
   if (state.ok && state.ticket) {
@@ -43,7 +42,7 @@ export function LaporForm({
 
         <div className="mt-5 rounded-2xl border border-emerald-200 bg-white dark:bg-slate-900 p-5">
           <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-            Kode tiket anonim
+            Kode tiket laporan
           </p>
           <div className="mt-2 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <p className="font-mono text-2xl font-black tracking-widest text-brand-800 dark:text-brand-200 sm:text-3xl">
@@ -96,8 +95,12 @@ export function LaporForm({
             Identitas &amp; sekolah
           </p>
           <h2 className="mt-1 text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
-            Kamu boleh tetap anonim.
+            Identitasmu dirahasiakan.
           </h2>
+          <p className="mt-1 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+            Nama dan kontak wajib diisi agar Tim DUSIS dapat menindaklanjuti laporan. Data ini
+            tidak ditampilkan ke publik dan tidak dapat diakses PIC sekolah.
+          </p>
         </div>
 
         {selectedSchool && (
@@ -130,50 +133,33 @@ export function LaporForm({
           </p>
         </div>
 
-        <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-brand-200 bg-brand-50 p-4 dark:border-brand-900 dark:bg-brand-950/40">
+        <div>
+          <label className="label" htmlFor="reporter_name">
+            Nama pelapor
+          </label>
           <input
-            type="checkbox"
-            name="is_anonymous"
-            value="1"
-            checked={anonymous}
-            onChange={(event) => setAnonymous(event.target.checked)}
-            className="mt-0.5 h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500 dark:border-slate-600"
+            id="reporter_name"
+            name="reporter_name"
+            className="input"
+            maxLength={100}
+            required
+            placeholder="Nama lengkap atau inisial"
+            autoComplete="name"
           />
-          <span>
-            <span className="block text-sm font-bold text-brand-900 dark:text-brand-100">Laporkan secara anonim</span>
-            <span className="mt-0.5 block text-xs leading-relaxed text-brand-800/80 dark:text-brand-200/80">
-              Nama tidak diminta. Kamu tetap dapat mengisi kontak opsional jika bersedia dihubungi
-              Tim DUSIS secara rahasia.
-            </span>
-          </span>
-        </label>
-
-        {!anonymous && (
-          <div>
-            <label className="label" htmlFor="reporter_name">
-              Nama (opsional)
-            </label>
-            <input
-              id="reporter_name"
-              name="reporter_name"
-              className="input"
-              maxLength={100}
-              placeholder="Nama atau inisial"
-            />
-            {errors.reporter_name && <p className="field-error">{errors.reporter_name}</p>}
-          </div>
-        )}
+          {errors.reporter_name && <p className="field-error">{errors.reporter_name}</p>}
+        </div>
 
         <div>
           <label className="label" htmlFor="contact">
-            Kontak untuk tindak lanjut (opsional)
+            Kontak (WhatsApp atau email)
           </label>
           <input
             id="contact"
             name="contact"
             className="input"
             maxLength={150}
-            placeholder="Email atau nomor HP yang bisa dihubungi"
+            required
+            placeholder="Nomor WhatsApp atau email yang bisa dihubungi"
             autoComplete="off"
           />
           {errors.contact && <p className="field-error">{errors.contact}</p>}
@@ -267,6 +253,23 @@ export function LaporForm({
             )}
             <p className="field-hint">{descriptionLength}/2000</p>
           </div>
+        </div>
+
+        <div>
+          <label className="label" htmlFor="evidence_note">
+            Bukti yang kamu miliki (opsional, misalnya tangkapan layar atau rekaman)
+          </label>
+          <textarea
+            id="evidence_note"
+            name="evidence_note"
+            className="textarea min-h-[90px]"
+            maxLength={500}
+            placeholder="Contoh: saya punya tangkapan layar chat; ada rekaman dari teman. Jangan kirim file di sini."
+          />
+          <p className="field-hint">
+            Tulis jenis bukti yang kamu miliki. Simpan bukti dengan aman dan serahkan hanya lewat
+            guru BK atau saat dihubungi Tim DUSIS melalui kontakmu.
+          </p>
         </div>
 
         <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-4">

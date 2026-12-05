@@ -47,6 +47,7 @@ export type Report = {
   incident_time: string | null;
   location: string | null;
   description: string;
+  evidence_note: string | null;
   status: ReportStatus;
   initial_review: string | null;
   referral_target: string | null;

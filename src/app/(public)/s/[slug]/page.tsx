@@ -60,7 +60,7 @@ export default async function SchoolPortalPage({
             </div>
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-brand-50/90">
               Kamu berada di kanal aman untuk melapor perundungan dan mengikuti evaluasi
-              sosialisasi. Laporan bisa dikirim secara anonim.
+              sosialisasi. Identitas pelapor dirahasiakan.
             </p>
           </div>
 
@@ -71,7 +71,7 @@ export default async function SchoolPortalPage({
             >
               <p className="text-sm font-bold text-brand-900 dark:text-brand-100">Lapor perundungan</p>
               <p className="mt-1 text-xs leading-relaxed text-brand-800/80 dark:text-brand-200/80">
-                Form singkat, bisa anonim, dan mendapat kode tiket untuk memantau status.
+                Form singkat, tanpa akun, identitas dirahasiakan, dan mendapat kode tiket untuk memantau status.
               </p>
               <span className="mt-3 inline-block text-xs font-bold text-brand-700 dark:text-brand-300">
                 Buka form laporan &rarr;
@@ -125,7 +125,7 @@ export default async function SchoolPortalPage({
 
         <div className="mt-6 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-4 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
           <strong className="text-slate-900 dark:text-slate-100">Kerahasiaan:</strong> identitas pelapor tidak
-          ditampilkan kepada publik. Kontak opsional dienkripsi dan hanya dapat diakses oleh Tim
+          ditampilkan kepada publik. Kontak dienkripsi dan hanya dapat diakses oleh Tim
           DUSIS berwenang. PIC sekolah hanya melihat laporan untuk sekolahnya sendiri.
         </div>
       </div>

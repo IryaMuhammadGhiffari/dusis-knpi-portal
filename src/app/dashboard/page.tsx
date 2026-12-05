@@ -57,7 +57,7 @@ export default async function DashboardPage({
           <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
             {scope !== null
               ? `Ringkasan khusus ${session.user.school_name ?? "sekolah Anda"}.`
-              : "Ringkasan operasional program DUSIS & KNPI Goes to School."}
+              : "Ringkasan operasional program DUSIS & KNPI Pasirjambu Goes to School."}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -128,7 +128,7 @@ export default async function DashboardPage({
                     </p>
                     <p className="text-xs text-slate-500 dark:text-slate-400">
                       {formatDateTime(report.created_at)} · tiket ••••-{report.ticket_hint}
-                      {report.is_anonymous ? " · anonim" : ""}
+                      
                     </p>
                   </div>
                   <ReportStatusBadge status={report.status} />

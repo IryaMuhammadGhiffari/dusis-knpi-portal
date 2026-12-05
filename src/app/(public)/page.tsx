@@ -5,7 +5,7 @@ import { EmergencyCallout } from "@/components/emergency-callout";
 const steps = [
   {
     title: "Ceritakan yang terjadi",
-    body: "Isi form singkat. Kamu bisa memilih mode anonim dan tidak perlu membuat akun.",
+    body: "Isi form singkat. Tanpa perlu membuat akun, dengan identitas yang dirahasiakan.",
   },
   {
     title: "Tim DUSIS memeriksa",
@@ -26,7 +26,7 @@ export default function HomePage() {
         <div className="container-page relative grid gap-10 py-14 sm:py-20 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
           <div>
             <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-brand-50">
-              DPK KNPI Kecamatan Pasirjambu
+              PK KNPI Kecamatan Pasirjambu
             </p>
             <h1 className="mt-5 text-4xl font-black leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl">
               Berani Melapor,
@@ -52,7 +52,7 @@ export default function HomePage() {
               </Link>
             </div>
             <p className="mt-4 text-xs font-medium text-brand-100/80">
-              Bisa anonim &middot; Tanpa akun &middot; Data pelapor dilindungi
+              Tanpa akun &middot; Identitas dirahasiakan &middot; Data pelapor dilindungi
             </p>
           </div>
 
@@ -64,8 +64,8 @@ export default function HomePage() {
               <div className="rounded-2xl bg-white dark:bg-slate-900 p-4">
                 <p className="text-sm font-bold text-slate-900 dark:text-slate-100">Kerahasiaan lebih dulu</p>
                 <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
-                  Mode anonim tersedia. Kontak opsional disimpan terenkripsi dan hanya dibuka oleh
-                  Tim DUSIS yang berwenang.
+                  Identitasmu dirahasiakan: hanya Tim DUSIS yang berwenang yang dapat melihatnya.
+                  Kontak disimpan terenkripsi.
                 </p>
               </div>
               <div className="rounded-2xl bg-white dark:bg-slate-900 p-4">
@@ -94,7 +94,7 @@ export default function HomePage() {
           <p className="text-xs font-bold uppercase tracking-wider text-brand-700 dark:text-brand-300">Tentang DUSIS</p>
           <h2 className="section-title mt-2">Satu pintu untuk didengar dan dilindungi.</h2>
           <p className="section-subtitle">
-            DUSIS adalah kanal pengaduan perundungan yang dikelola DPK KNPI Kecamatan Pasirjambu
+            DUSIS adalah kanal pengaduan perundungan yang dikelola PK KNPI Kecamatan Pasirjambu
             bersama sekolah sasaran. Tujuannya sederhana: memastikan setiap siswa punya jalur aman
             untuk bercerita dan mendapat tindak lanjut.
           </p>
@@ -176,8 +176,8 @@ export default function HomePage() {
             </h2>
             <ul className="mt-5 space-y-3 text-sm leading-relaxed text-slate-700 dark:text-slate-200">
               {[
-                "Mode anonim tersedia: kamu tidak wajib mengisi nama atau kontak.",
-                "Kontak opsional dienkripsi dan hanya dapat dibuka oleh Tim DUSIS yang berwenang.",
+                "Identitasmu dirahasiakan: hanya Tim DUSIS yang berwenang yang dapat melihatnya.",
+                "Kontak dienkripsi dan hanya dapat dibuka oleh Tim DUSIS yang berwenang.",
                 "PIC sekolah hanya melihat laporan untuk sekolahnya sendiri, tanpa data kontak pelapor.",
                 "Rekap dan ekspor laporan hanya memuat data agregat, bukan identitas siswa.",
                 "Kode tiket disimpan dalam bentuk hash, sehingga tidak bisa dibaca dari database.",

@@ -63,11 +63,9 @@ export default async function ReportDetailPage({
               <ReportStatusBadge status={report.status} />
               <span className="badge bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Tiket ••••-{report.ticket_hint}</span>
               <span className="text-slate-500 dark:text-slate-400">Diterima {formatDateTime(report.created_at)}</span>
-              {report.is_anonymous ? (
-                <span className="badge bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Anonim</span>
-              ) : (
-                <span className="badge bg-sky-100 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300">Dengan identitas</span>
-              )}
+              <span className="badge bg-sky-100 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300">
+                Identitas terlindungi
+              </span>
             </div>
           </div>
           <Link href="/dashboard/laporan" className="btn-secondary btn-sm">
@@ -116,6 +114,12 @@ export default async function ReportDetailPage({
                   {report.description}
                 </dd>
               </div>
+              <div className="sm:col-span-2">
+                <dt className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Bukti yang dimiliki pelapor</dt>
+                <dd className="mt-1 whitespace-pre-wrap rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-4 leading-relaxed text-slate-800 dark:text-slate-200">
+                  {report.evidence_note ?? "-"}
+                </dd>
+              </div>
             </dl>
           </div>
 
@@ -154,7 +158,7 @@ export default async function ReportDetailPage({
                 <div>
                   <dt className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Nama pelapor</dt>
                   <dd className="mt-1 text-slate-800 dark:text-slate-200">
-                    {report.is_anonymous ? "Anonim" : (reporterName ?? "-")}
+                    {reporterName ?? "-"}
                   </dd>
                 </div>
                 <div>

@@ -13,8 +13,9 @@ function complaintForm(overrides: Record<string, string> = {}): FormData {
   const form = new FormData();
   form.set("bullying_type", "verbal");
   form.set("description", "Saya diejek berulang kali di koridor sekolah setiap jam istirahat.");
+  form.set("reporter_name", "Siswa Demo");
+  form.set("contact", "081234567890");
   form.set("consent", "on");
-  form.set("is_anonymous", "1");
   for (const [key, value] of Object.entries(overrides)) {
     form.set(key, value);
   }
@@ -22,12 +23,14 @@ function complaintForm(overrides: Record<string, string> = {}): FormData {
 }
 
 describe("validasi form aduan", () => {
-  it("menerima aduan anonim yang valid", () => {
+  it("menerima laporan yang valid", () => {
     const result = validateReportInput(complaintForm());
     expect(result.ok).toBe(true);
     if (result.ok) {
-      expect(result.data.isAnonymous).toBe(true);
+      expect(result.data.isAnonymous).toBe(false);
       expect(result.data.bullyingType).toBe("verbal");
+      expect(result.data.reporterName).toBe("Siswa Demo");
+      expect(result.data.contact).toBe("081234567890");
     }
   });
 
@@ -57,12 +60,20 @@ describe("validasi form aduan", () => {
     if (!result.ok) expect(result.errors.contact).toBeDefined();
   });
 
-  it("mewajibkan nama atau kontak saat tidak anonim", () => {
+  it("mewajibkan nama pelapor", () => {
     const form = complaintForm();
-    form.delete("is_anonymous");
+    form.delete("reporter_name");
     const result = validateReportInput(form);
     expect(result.ok).toBe(false);
     if (!result.ok) expect(result.errors.reporter_name).toBeDefined();
+  });
+
+  it("mewajibkan kontak", () => {
+    const form = complaintForm();
+    form.delete("contact");
+    const result = validateReportInput(form);
+    expect(result.ok).toBe(false);
+    if (!result.ok) expect(result.errors.contact).toBeDefined();
   });
 
   it("mengabaikan isian honeypot", () => {

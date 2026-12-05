@@ -12,7 +12,7 @@ export function EmergencyCallout({ compact = false }: { compact?: boolean }) {
   return (
     <div className="rounded-2xl border border-amber-200 bg-amber-50 dark:bg-amber-950/30 p-4 sm:p-5">
       <div className="flex gap-3">
-        <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-amber-200 text-sm font-black text-amber-900 dark:text-amber-200">
+        <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-amber-200 text-sm font-black text-amber-900 dark:bg-amber-800 dark:text-amber-100">
           !
         </span>
         <div>

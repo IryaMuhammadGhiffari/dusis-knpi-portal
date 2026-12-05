@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { requireUser } from "@/lib/session";
 import { schoolScope } from "@/lib/authz";
 import { getRecap, getSchoolLevelSummary } from "@/lib/repositories/stats";
@@ -34,10 +34,10 @@ export default async function PrintRecapPage() {
         <div className="print-page rounded-2xl bg-white dark:bg-slate-900 p-8 shadow-sm print:rounded-none print:p-0 print:shadow-none">
           <div className="border-b-2 border-slate-900 pb-4">
             <p className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              DPK KNPI Kecamatan Pasirjambu
+              PK KNPI Kecamatan Pasirjambu
             </p>
             <h1 className="mt-1 text-2xl font-black tracking-tight text-slate-900 dark:text-slate-100">
-              Rekap Agregat DUSIS &amp; KNPI Goes to School
+              Rekap Agregat DUSIS &amp; KNPI Pasirjambu Goes to School
             </h1>
             <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
               Dicetak {formatDateTime(new Date().toISOString())} oleh {session.user.name} (
@@ -78,7 +78,7 @@ export default async function PrintRecapPage() {
               <table className="mt-2 w-full text-xs">
                 <tbody>
                   {REPORT_STATUSES.map((status) => (
-                    <tr key={status} className="border-b border-slate-100">
+                    <tr key={status} className="border-b border-slate-100 dark:border-slate-800">
                       <td className="py-1.5 text-slate-600 dark:text-slate-300">{REPORT_STATUS_LABELS[status]}</td>
                       <td className="py-1.5 text-right font-semibold text-slate-900 dark:text-slate-100">
                         {formatNumber(recap.reports.byStatus[status])}
@@ -95,7 +95,7 @@ export default async function PrintRecapPage() {
               <table className="mt-2 w-full text-xs">
                 <tbody>
                   {BULLYING_TYPES.map((type) => (
-                    <tr key={type} className="border-b border-slate-100">
+                    <tr key={type} className="border-b border-slate-100 dark:border-slate-800">
                       <td className="py-1.5 text-slate-600 dark:text-slate-300">{BULLYING_TYPE_LABELS[type]}</td>
                       <td className="py-1.5 text-right font-semibold text-slate-900 dark:text-slate-100">
                         {formatNumber(recap.reports.byType[type])}
@@ -122,7 +122,7 @@ export default async function PrintRecapPage() {
               </thead>
               <tbody>
                 {levels.map((level) => (
-                  <tr key={level.level} className="border-b border-slate-100">
+                  <tr key={level.level} className="border-b border-slate-100 dark:border-slate-800">
                     <td className="py-1.5">{level.level}</td>
                     <td className="py-1.5 text-right">{formatNumber(level.total)}</td>
                     <td className="py-1.5 text-right">{formatNumber(level.visited)}</td>
@@ -146,7 +146,7 @@ export default async function PrintRecapPage() {
               </thead>
               <tbody>
                 {recap.reportsBySchool.map((row) => (
-                  <tr key={`${row.school_id}-${row.school_name}`} className="border-b border-slate-100">
+                  <tr key={`${row.school_id}-${row.school_name}`} className="border-b border-slate-100 dark:border-slate-800">
                     <td className="py-1.5">{row.school_name ?? "Tidak diketahui"}</td>
                     <td className="py-1.5 text-right">{formatNumber(row.total)}</td>
                   </tr>
@@ -169,7 +169,7 @@ export default async function PrintRecapPage() {
               </thead>
               <tbody>
                 {recap.questionnaires.bySchool.map((row) => (
-                  <tr key={`${row.school_id}-${row.school_name}`} className="border-b border-slate-100">
+                  <tr key={`${row.school_id}-${row.school_name}`} className="border-b border-slate-100 dark:border-slate-800">
                     <td className="py-1.5">{row.school_name ?? "Tidak diketahui"}</td>
                     <td className="py-1.5 text-right">{formatNumber(row.total)}</td>
                     <td className="py-1.5 text-right">{formatDecimal(row.average)}</td>
@@ -189,7 +189,7 @@ export default async function PrintRecapPage() {
             </div>
             <div className="sm:text-right">
               <p>Pasirjambu, {formatDate(new Date().toISOString())}</p>
-              <p className="mt-12 border-t border-slate-300 dark:border-slate-600 pt-1">Tim DUSIS DPK KNPI</p>
+              <p className="mt-12 border-t border-slate-300 dark:border-slate-600 pt-1">Tim DUSIS PK KNPI</p>
             </div>
           </div>
         </div>
@@ -197,3 +197,4 @@ export default async function PrintRecapPage() {
     </div>
   );
 }
+

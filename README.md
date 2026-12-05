@@ -1,6 +1,6 @@
-# DUSIS & KNPI Goes to School Portal
+# DUSIS & KNPI Pasirjambu Goes to School Portal
 
-Portal pengaduan perundungan dan operasional sosialisasi **DPK KNPI Kecamatan Pasirjambu** untuk 22 sekolah sasaran SMP/MTs dan SMA/SMK/MA.
+Portal pengaduan perundungan dan operasional sosialisasi **PK KNPI Kecamatan Pasirjambu** untuk 22 sekolah sasaran SMP/MTs dan SMA/SMK/MA.
 
 Fokus: **keamanan data siswa, privasi pelapor, dan kemudahan operasional panitia**.
 
@@ -92,12 +92,12 @@ Gunakan halaman **Lacak Tiket** untuk mencoba.
 
 - Landing page bertema anti-bullying, informasi kerahasiaan, batasan layanan, dan peringatan darurat.
 - Form aduan siswa:
-  - mode anonim,
+  - identitas pelapor dirahasiakan (nama dan kontak wajib diisi),
   - jenis perundungan (fisik, verbal/ejekan, pengucilan, intimidasi, cyberbullying, lainnya),
   - tanggal/waktu/lokasi,
   - uraian,
   - sekolah otomatis dari parameter QR/slug (`/lapor?sekolah=slug`),
-  - kontak opsional terenkripsi,
+  - kontak pelapor terenkripsi,
   - kode tiket unik untuk pelacakan.
 - Halaman edukasi anti-bullying.
 - Kuesioner evaluasi pemahaman pasca-sosialisasi (tanpa nama, data agregat).

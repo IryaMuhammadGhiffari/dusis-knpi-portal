@@ -26,9 +26,9 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={toggle}
-      className="btn-secondary btn-sm gap-1.5"
+      className="btn-secondary btn-sm min-w-[5.5rem] gap-1.5"
       aria-label={dark ? "Aktifkan mode terang" : "Aktifkan mode gelap"}
-      aria-pressed={dark}
+      aria-pressed={mounted ? dark : false}
       title={dark ? "Mode terang" : "Mode gelap"}
       suppressHydrationWarning
     >
@@ -41,7 +41,7 @@ export function ThemeToggle() {
       ) : (
         <span className="h-4 w-4" aria-hidden="true" />
       )}
-      <span suppressHydrationWarning>{dark ? "Terang" : "Gelap"}</span>
+      <span suppressHydrationWarning>{mounted ? (dark ? "Terang" : "Gelap") : "Tema"}</span>
     </button>
   );
 }

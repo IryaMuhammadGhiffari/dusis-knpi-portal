@@ -36,7 +36,7 @@ export function KuesionerForm({
           Terima kasih sudah berpartisipasi.
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-slate-700 dark:text-slate-200">
-          Jawabanmu membantu sekolah dan DPK KNPI mengevaluasi sosialisasi. Data disimpan sebagai
+          Jawabanmu membantu sekolah dan PK KNPI mengevaluasi sosialisasi. Data disimpan sebagai
           agregat dan tidak menampilkan identitasmu.
         </p>
         <div className="mt-5 flex flex-col gap-3 sm:flex-row">

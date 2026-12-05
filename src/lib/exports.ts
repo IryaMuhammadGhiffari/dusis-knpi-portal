@@ -40,7 +40,7 @@ export function schoolsCsv(schools: School[]): string {
 
 export function recapCsv(recap: RecapData): string {
   const rows: (string | number | null | undefined)[][] = [
-    ["REKAP AGREGAT DUSIS & KNPI GOES TO SCHOOL"],
+    ["REKAP AGREGAT DUSIS & KNPI Pasirjambu GOES TO SCHOOL"],
     ["Diekspor", formatDateTime(new Date().toISOString())],
     ["Catatan", "Rekap agregat tanpa identitas pelapor."],
     [],

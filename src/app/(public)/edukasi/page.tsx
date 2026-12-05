@@ -13,12 +13,12 @@ const victimSteps = [
   "Jangan menghadapi pelaku sendirian. Cari orang dewasa yang kamu percaya.",
   "Simpan bukti jika perundungan terjadi secara daring: tangkapan layar, tanggal, dan nama akun.",
   "Tulis apa yang terjadi dengan bahasa sendiri. Kamu tidak perlu membuktikan semuanya sendiri.",
-  "Lapor melalui DUSIS, guru BK, wali kelas, atau orang tua. Bisa anonim.",
+  "Lapor melalui DUSIS, guru BK, wali kelas, atau orang tua. Identitasmu akan dirahasiakan.",
   "Jaga jarak aman dan hindari membalas dengan kekerasan atau ancaman.",
 ];
 
 const witnessSteps = [
-  "Jangan tertawa, merekam, atau ikut menyebarkan. Diam bisa memperkuat pelaku.",
+  "Jangan tertawa dan jangan menyebarkan video atau foto ke media sosial atau grup chat. Jika perlu bukti, simpan rekaman atau tangkapan layar dengan aman, tanpa membahayakan dirimu. Serahkan hanya lewat form laporan, guru BK, atau orang dewasa tepercaya. Diam bisa memperkuat pelaku.",
   "Dekati korban setelah situasi aman dan tanyakan apakah ia butuh bantuan.",
   "Laporkan apa yang kamu lihat kepada guru, BK, atau melalui DUSIS.",
   "Dukung korban dengan tetap berteman dan tidak menyalahkannya.",
@@ -148,7 +148,7 @@ export default function EdukasiPage() {
             Sudah ikut sosialisasi? Bantu kami mengevaluasi.
           </h2>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-brand-900/80 dark:text-brand-100/80">
-            Kuesioner singkat ini membantu DPK KNPI dan sekolah mengukur pemahaman siswa setelah
+            Kuesioner singkat ini membantu PK KNPI dan sekolah mengukur pemahaman siswa setelah
             sosialisasi. Jawaban dikumpulkan sebagai data agregat tanpa identitas.
           </p>
           <div className="mt-5 flex flex-col gap-3 sm:flex-row">

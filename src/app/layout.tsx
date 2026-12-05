@@ -3,11 +3,11 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "DUSIS & KNPI Goes to School Portal",
+    default: "DUSIS & KNPI Pasirjambu Goes to School Portal",
     template: "%s | DUSIS KNPI Pasirjambu",
   },
   description:
-    "Portal pengaduan perundungan dan sosialisasi sekolah aman DPK KNPI Kecamatan Pasirjambu. Berani melapor, berani peduli.",
+    "Portal pengaduan perundungan dan sosialisasi sekolah aman PK KNPI Kecamatan Pasirjambu. Berani melapor, berani peduli.",
   robots: { index: true, follow: true },
 };
 

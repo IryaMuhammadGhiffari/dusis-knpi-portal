@@ -93,6 +93,7 @@ export type ReportInput = {
   incidentTime: string | null;
   location: string | null;
   description: string;
+  evidenceNote: string | null;
   source: "web" | "qr";
 };
 
@@ -101,8 +102,6 @@ export function validateReportInput(formData: FormData):
   | { ok: false; errors: FieldErrors } {
   const errors: FieldErrors = {};
   const schoolSlug = singleLine(formString(formData, "school_slug"), 100) || null;
-  const anonymousRaw = formString(formData, "is_anonymous");
-  const isAnonymous = anonymousRaw === "1";
   const reporterName = singleLine(formString(formData, "reporter_name"), 100) || null;
   const contact = singleLine(formString(formData, "contact"), 150) || null;
   const bullyingType = enumValue(formString(formData, "bullying_type"), BULLYING_TYPES);
@@ -110,11 +109,20 @@ export function validateReportInput(formData: FormData):
   const incidentTimeRaw = formString(formData, "incident_time").trim();
   const location = singleLine(formString(formData, "location"), 150) || null;
   const description = cleanMultiline(formString(formData, "description"), 2000);
+  const evidenceNote = cleanMultiline(formString(formData, "evidence_note"), 500) || null;
   const consent = formString(formData, "consent") === "on";
   const honeypot = formString(formData, "website");
 
   if (honeypot) errors.form = "Pengiriman tidak valid.";
   if (!bullyingType) errors.bullying_type = "Pilih jenis perundungan.";
+  if (!reporterName || reporterName.length < 2) {
+    errors.reporter_name = "Nama pelapor wajib diisi (minimal 2 karakter).";
+  }
+  if (!contact) {
+    errors.contact = "Kontak wajib diisi (nomor WhatsApp atau email).";
+  } else if (!isEmail(contact) && !isPhone(contact)) {
+    errors.contact = "Kontak harus berupa email atau nomor telepon yang valid.";
+  }
   if (description.length < 15) {
     errors.description = "Uraian minimal 15 karakter agar bisa ditindaklanjuti.";
   }
@@ -126,12 +134,6 @@ export function validateReportInput(formData: FormData):
   if (incidentTimeRaw && !isValidTime(incidentTimeRaw)) {
     errors.incident_time = "Format waktu tidak valid (HH:MM).";
   }
-  if (contact && !isEmail(contact) && !isPhone(contact)) {
-    errors.contact = "Kontak harus berupa email atau nomor telepon yang valid.";
-  }
-  if (!isAnonymous && !reporterName && !contact) {
-    errors.reporter_name = "Isi nama atau kontak, atau pilih mode anonim.";
-  }
   if (!consent) errors.consent = "Kamu perlu menyetujui pernyataan kerahasiaan.";
 
   if (Object.keys(errors).length > 0) return { ok: false, errors };
@@ -140,14 +142,15 @@ export function validateReportInput(formData: FormData):
     ok: true,
     data: {
       schoolSlug,
-      isAnonymous,
-      reporterName: isAnonymous ? null : reporterName,
+      isAnonymous: false,
+      reporterName,
       contact,
       bullyingType: bullyingType as BullyingType,
       incidentDate: incidentDateRaw || null,
       incidentTime: incidentTimeRaw || null,
       location,
       description,
+      evidenceNote,
       source: schoolSlug ? "qr" : "web",
     },
   };

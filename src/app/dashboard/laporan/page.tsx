@@ -146,11 +146,9 @@ export default async function ReportsPage({
                 <td className="min-w-[180px] text-sm">{report.school_name ?? "Tidak disebutkan"}</td>
                 <td className="whitespace-nowrap text-xs">{BULLYING_TYPE_LABELS[report.bullying_type]}</td>
                 <td className="whitespace-nowrap text-xs">
-                  {report.is_anonymous ? (
-                    <span className="badge bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Anonim</span>
-                  ) : (
-                    <span className="badge bg-sky-100 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300">Dengan identitas</span>
-                  )}
+                  <span className="badge bg-sky-100 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300">
+                    Identitas terlindungi
+                  </span>
                 </td>
                 <td>
                   <ReportStatusBadge status={report.status} />

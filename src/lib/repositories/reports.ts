@@ -20,15 +20,16 @@ export async function createReport(params: {
   incidentTime: string | null;
   location: string | null;
   description: string;
+  evidenceNote: string | null;
   source: "web" | "qr";
 }): Promise<number> {
   const result = await query<{ id: number }>(
     `INSERT INTO reports
       (ticket_hash, ticket_hint, school_id, is_anonymous, reporter_name_enc, contact_enc,
-       bullying_type, incident_date, incident_time, location, description, source)
-     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)
+       bullying_type, incident_date, incident_time, location, description, evidence_note, source)
+     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13)
      RETURNING id`,
-    [params.ticketHash, params.ticketHint, params.schoolId, params.isAnonymous ? 1 : 0, params.reporterNameEnc, params.contactEnc, params.bullyingType, params.incidentDate, params.incidentTime, params.location, params.description, params.source],
+    [params.ticketHash, params.ticketHint, params.schoolId, params.isAnonymous ? 1 : 0, params.reporterNameEnc, params.contactEnc, params.bullyingType, params.incidentDate, params.incidentTime, params.location, params.description, params.evidenceNote, params.source],
   );
 
   const reportId = result[0].id;

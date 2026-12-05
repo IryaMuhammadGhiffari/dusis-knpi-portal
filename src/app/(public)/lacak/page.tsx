@@ -5,7 +5,7 @@ import { LacakForm } from "./lacak-form";
 export const metadata: Metadata = {
   title: "Lacak Tiket Laporan",
   description:
-    "Pantau status tindak lanjut laporan DUSIS menggunakan kode tiket anonim tanpa membuka identitas.",
+    "Pantau status tindak lanjut laporan DUSIS menggunakan kode tiket tanpa membuka identitas.",
 };
 
 export default async function LacakPage({

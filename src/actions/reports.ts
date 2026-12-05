@@ -77,6 +77,7 @@ export async function submitReportAction(
         incidentTime: data.incidentTime,
         location: data.location,
         description: data.description,
+        evidenceNote: data.evidenceNote,
         source: data.source,
       });
       break;
