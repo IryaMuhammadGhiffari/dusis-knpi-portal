@@ -27,13 +27,13 @@ export default async function RecapPage() {
     <div className="space-y-5">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
         <div>
-          <p className="text-xs font-bold uppercase tracking-wider text-brand-700 dark:text-brand-300">
+          <p className="text-xs font-bold uppercase tracking-wider text-brand-700">
             Rekap &amp; evaluasi
           </p>
-          <h1 className="mt-1 text-2xl font-black tracking-tight text-slate-900 dark:text-slate-100 sm:text-3xl">
+          <h1 className="mt-1 text-2xl font-black tracking-tight text-slate-900 sm:text-3xl">
             Ringkasan agregat program
           </h1>
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
+          <p className="mt-1 text-sm text-slate-600">
             Data agregat tanpa identitas siswa.{" "}
             {scope !== null ? "Ditampilkan khusus untuk sekolah Anda." : "Mencakup seluruh sekolah sasaran."}
           </p>
@@ -69,7 +69,7 @@ export default async function RecapPage() {
         <div className="stat-card">
           <p className="stat-label">Rata-rata pemahaman</p>
           <p className="stat-value">{formatDecimal(recap.questionnaires.average)}</p>
-          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+          <p className="mt-1 text-xs text-slate-500">
             {formatNumber(recap.questionnaires.total)} responden kuesioner
           </p>
         </div>
@@ -77,17 +77,17 @@ export default async function RecapPage() {
 
       <div className="grid gap-5 lg:grid-cols-2">
         <div className="card">
-          <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">Laporan per status</h2>
+          <h2 className="text-lg font-bold text-slate-900">Laporan per status</h2>
           <div className="mt-4 space-y-3">
             {REPORT_STATUSES.map((status) => {
               const value = recap.reports.byStatus[status];
               return (
                 <div key={status}>
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-semibold text-slate-700 dark:text-slate-200">{REPORT_STATUS_LABELS[status]}</span>
-                    <span className="text-slate-500 dark:text-slate-400">{formatNumber(value)}</span>
+                    <span className="font-semibold text-slate-700">{REPORT_STATUS_LABELS[status]}</span>
+                    <span className="text-slate-500">{formatNumber(value)}</span>
                   </div>
-                  <div className="mt-1 h-2.5 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+                  <div className="mt-1 h-2.5 overflow-hidden rounded-full bg-slate-100">
                     <div
                       className="h-full rounded-full bg-brand-500"
                       style={{ width: `${Math.max(2, (value / maxStatus) * 100)}%` }}
@@ -100,17 +100,17 @@ export default async function RecapPage() {
         </div>
 
         <div className="card">
-          <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">Laporan per kategori</h2>
+          <h2 className="text-lg font-bold text-slate-900">Laporan per kategori</h2>
           <div className="mt-4 space-y-3">
             {BULLYING_TYPES.map((type) => {
               const value = recap.reports.byType[type];
               return (
                 <div key={type}>
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-semibold text-slate-700 dark:text-slate-200">{BULLYING_TYPE_LABELS[type]}</span>
-                    <span className="text-slate-500 dark:text-slate-400">{formatNumber(value)}</span>
+                    <span className="font-semibold text-slate-700">{BULLYING_TYPE_LABELS[type]}</span>
+                    <span className="text-slate-500">{formatNumber(value)}</span>
                   </div>
-                  <div className="mt-1 h-2.5 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+                  <div className="mt-1 h-2.5 overflow-hidden rounded-full bg-slate-100">
                     <div
                       className="h-full rounded-full bg-indigo-500"
                       style={{ width: `${Math.max(2, (value / maxType) * 100)}%` }}
@@ -125,7 +125,7 @@ export default async function RecapPage() {
 
       <div className="grid gap-5 lg:grid-cols-2">
         <div className="card">
-          <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">Rekap per jenjang</h2>
+          <h2 className="text-lg font-bold text-slate-900">Rekap per jenjang</h2>
           <div className="mt-4 table-wrap">
             <table className="data-table">
               <thead>
@@ -147,7 +147,7 @@ export default async function RecapPage() {
                 ))}
                 {levels.length === 0 && (
                   <tr>
-                    <td colSpan={4} className="py-6 text-center text-sm text-slate-500 dark:text-slate-400">
+                    <td colSpan={4} className="py-6 text-center text-sm text-slate-500">
                       Belum ada data.
                     </td>
                   </tr>
@@ -158,19 +158,19 @@ export default async function RecapPage() {
         </div>
 
         <div className="card">
-          <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">Tren laporan 6 bulan</h2>
+          <h2 className="text-lg font-bold text-slate-900">Tren laporan 6 bulan</h2>
           {recap.monthlyReports.length === 0 ? (
-            <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">Belum ada data laporan.</p>
+            <p className="mt-3 text-sm text-slate-500">Belum ada data laporan.</p>
           ) : (
             <div className="mt-5 flex h-40 items-end gap-3">
               {recap.monthlyReports.map((month) => (
                 <div key={month.month} className="flex flex-1 flex-col items-center gap-2">
-                  <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">{month.total}</span>
+                  <span className="text-xs font-semibold text-slate-600">{month.total}</span>
                   <div
                     className="w-full rounded-t-lg bg-brand-500"
                     style={{ height: `${Math.max(8, (month.total / maxMonth) * 120)}px` }}
                   />
-                  <span className="text-[10px] text-slate-500 dark:text-slate-400">{month.month.slice(2)}</span>
+                  <span className="text-[10px] text-slate-500">{month.month.slice(2)}</span>
                 </div>
               ))}
             </div>
@@ -180,7 +180,7 @@ export default async function RecapPage() {
 
       <div className="grid gap-5 lg:grid-cols-2">
         <div className="card">
-          <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">Laporan per sekolah</h2>
+          <h2 className="text-lg font-bold text-slate-900">Laporan per sekolah</h2>
           <div className="mt-4 table-wrap">
             <table className="data-table">
               <thead>
@@ -198,7 +198,7 @@ export default async function RecapPage() {
                 ))}
                 {recap.reportsBySchool.length === 0 && (
                   <tr>
-                    <td colSpan={2} className="py-6 text-center text-sm text-slate-500 dark:text-slate-400">
+                    <td colSpan={2} className="py-6 text-center text-sm text-slate-500">
                       Belum ada laporan.
                     </td>
                   </tr>
@@ -209,7 +209,7 @@ export default async function RecapPage() {
         </div>
 
         <div className="card">
-          <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">Kuesioner per sekolah</h2>
+          <h2 className="text-lg font-bold text-slate-900">Kuesioner per sekolah</h2>
           <div className="mt-4 table-wrap">
             <table className="data-table">
               <thead>
@@ -229,7 +229,7 @@ export default async function RecapPage() {
                 ))}
                 {recap.questionnaires.bySchool.length === 0 && (
                   <tr>
-                    <td colSpan={3} className="py-6 text-center text-sm text-slate-500 dark:text-slate-400">
+                    <td colSpan={3} className="py-6 text-center text-sm text-slate-500">
                       Belum ada kuesioner.
                     </td>
                   </tr>
@@ -242,8 +242,8 @@ export default async function RecapPage() {
 
       {canExport && (
         <div className="card">
-          <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">Ekspor agregat</h2>
-          <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+          <h2 className="text-lg font-bold text-slate-900">Ekspor agregat</h2>
+          <p className="mt-1 text-xs leading-relaxed text-slate-600">
             Semua berkas CSV hanya memuat data agregat dan tidak memuat identitas pelapor. Aman
             untuk lampiran laporan pertanggungjawaban.
           </p>

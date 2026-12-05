@@ -20,18 +20,18 @@ export default async function UsersPage() {
   return (
     <div className="space-y-5">
       <div>
-        <p className="text-xs font-bold uppercase tracking-wider text-brand-700 dark:text-brand-300">Administrasi</p>
-        <h1 className="mt-1 text-2xl font-black tracking-tight text-slate-900 dark:text-slate-100 sm:text-3xl">
+        <p className="text-xs font-bold uppercase tracking-wider text-brand-700">Administrasi</p>
+        <h1 className="mt-1 text-2xl font-black tracking-tight text-slate-900 sm:text-3xl">
           Pengguna &amp; peran
         </h1>
-        <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
+        <p className="mt-1 text-sm text-slate-600">
           Kelola akun panitia dan PIC sekolah. Setiap peran memiliki batas akses berbeda.
         </p>
       </div>
 
       <div className="card">
-        <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">Tambah pengguna</h2>
-        <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+        <h2 className="text-lg font-bold text-slate-900">Tambah pengguna</h2>
+        <p className="mt-1 text-xs text-slate-500">
           Akun PIC sekolah harus terhubung ke satu sekolah agar cakupan datanya terbatas.
         </p>
         <div className="mt-4">
@@ -55,14 +55,14 @@ export default async function UsersPage() {
           <tbody>
             {users.map((user) => (
               <tr key={user.id}>
-                <td className="font-semibold text-slate-900 dark:text-slate-100">{user.name}</td>
+                <td className="font-semibold text-slate-900">{user.name}</td>
                 <td className="break-all text-xs">{user.email}</td>
                 <td className="whitespace-nowrap text-xs">{ROLE_LABELS[user.role]}</td>
                 <td className="text-xs">{user.school_name ?? "-"}</td>
                 <td>
                   <span
                     className={`badge ${
-                      user.is_active ? "bg-emerald-100 text-emerald-700" : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300"
+                      user.is_active ? "bg-emerald-100 text-emerald-700" : "bg-slate-100 text-slate-600"
                     }`}
                   >
                     {user.is_active ? "Aktif" : "Nonaktif"}
@@ -84,7 +84,7 @@ export default async function UsersPage() {
                       </button>
                     </form>
                     <details>
-                      <summary className="cursor-pointer text-xs font-semibold text-brand-700 dark:text-brand-300">
+                      <summary className="cursor-pointer text-xs font-semibold text-brand-700">
                         Reset kata sandi
                       </summary>
                       <ResetPasswordForm userId={user.id} csrf={session.csrfToken} />

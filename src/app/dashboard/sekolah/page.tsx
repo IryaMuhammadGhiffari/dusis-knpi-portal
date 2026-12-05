@@ -43,11 +43,11 @@ export default async function SchoolsPage({
     <div className="space-y-5">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
         <div>
-          <p className="text-xs font-bold uppercase tracking-wider text-brand-700 dark:text-brand-300">Manajemen</p>
-          <h1 className="mt-1 text-2xl font-black tracking-tight text-slate-900 dark:text-slate-100 sm:text-3xl">
+          <p className="text-xs font-bold uppercase tracking-wider text-brand-700">Manajemen</p>
+          <h1 className="mt-1 text-2xl font-black tracking-tight text-slate-900 sm:text-3xl">
             Sekolah sasaran
           </h1>
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
+          <p className="mt-1 text-sm text-slate-600">
             {scope !== null
               ? "Data sekolah yang terhubung dengan akun PIC Anda."
               : "Kelola 22 sekolah sasaran, jadwal kunjungan, PIC, dan tautan QR."}
@@ -112,7 +112,7 @@ export default async function SchoolsPage({
         </form>
       )}
 
-      <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+      <div className="flex items-center justify-between text-xs text-slate-500">
         <span>
           Menampilkan <strong>{schools.length}</strong> sekolah
         </span>
@@ -138,16 +138,16 @@ export default async function SchoolsPage({
                 <td>
                   <Link
                     href={`/dashboard/sekolah/${school.id}`}
-                    className="font-semibold text-slate-900 dark:text-slate-100 hover:text-brand-700 dark:hover:text-brand-300"
+                    className="font-semibold text-slate-900 hover:text-brand-700"
                   >
                     {school.name}
                   </Link>
-                  <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">/s/{school.slug}</p>
+                  <p className="mt-0.5 text-xs text-slate-500">/s/{school.slug}</p>
                 </td>
                 <td className="whitespace-nowrap text-xs">{school.level}</td>
                 <td>
                   <p className="text-sm">{school.pic_name ?? "-"}</p>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">{school.pic_phone ?? ""}</p>
+                  <p className="text-xs text-slate-500">{school.pic_phone ?? ""}</p>
                 </td>
                 <td className="whitespace-nowrap text-xs">{formatDate(school.visit_date)}</td>
                 <td>
@@ -173,7 +173,7 @@ export default async function SchoolsPage({
             ))}
             {schools.length === 0 && (
               <tr>
-                <td colSpan={7} className="py-10 text-center text-sm text-slate-500 dark:text-slate-400">
+                <td colSpan={7} className="py-10 text-center text-sm text-slate-500">
                   Tidak ada sekolah yang cocok dengan filter.
                 </td>
               </tr>

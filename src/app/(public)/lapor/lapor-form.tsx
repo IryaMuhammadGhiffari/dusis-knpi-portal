@@ -28,31 +28,31 @@ export function LaporForm({
 
   if (state.ok && state.ticket) {
     return (
-      <div className="card border-emerald-200 bg-emerald-50/60 dark:border-emerald-900 dark:bg-emerald-950/30">
-        <p className="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
+      <div className="card border-emerald-200 bg-emerald-50/60">
+        <p className="text-xs font-bold uppercase tracking-wider text-emerald-700">
           Laporan berhasil dikirim
         </p>
-        <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+        <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900">
           Simpan kode tiket ini.
         </h2>
-        <p className="mt-2 text-sm leading-relaxed text-slate-700 dark:text-slate-200">
+        <p className="mt-2 text-sm leading-relaxed text-slate-700">
           Gunakan kode unik di bawah untuk memantau status penanganan. Demi privasi, kode ini
           hanya ditampilkan satu kali dan tidak bisa dipulihkan jika hilang.
         </p>
 
-        <div className="mt-5 rounded-2xl border border-emerald-200 bg-white dark:bg-slate-900 p-5">
-          <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+        <div className="mt-5 rounded-2xl border border-emerald-200 bg-white p-5">
+          <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
             Kode tiket laporan
           </p>
           <div className="mt-2 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <p className="font-mono text-2xl font-black tracking-widest text-brand-800 dark:text-brand-200 sm:text-3xl">
+            <p className="font-mono text-2xl font-black tracking-widest text-brand-800 sm:text-3xl">
               {state.ticket}
             </p>
             <CopyButton value={state.ticket} label="Salin kode" copiedLabel="Kode tersalin" />
           </div>
         </div>
 
-        <div className="mt-5 rounded-xl border border-amber-200 bg-amber-50 dark:bg-amber-950/30 px-4 py-3 text-xs leading-relaxed text-amber-900 dark:text-amber-200">
+        <div className="mt-5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs leading-relaxed text-amber-900">
           <strong>Penting:</strong> tulis atau screenshot kode ini sekarang. Jangan bagikan kode
           tiket kepada orang lain yang tidak kamu percaya.
         </div>
@@ -91,13 +91,13 @@ export function LaporForm({
 
       <div className="card space-y-4">
         <div>
-          <p className="text-xs font-bold uppercase tracking-wider text-brand-700 dark:text-brand-300">
+          <p className="text-xs font-bold uppercase tracking-wider text-brand-700">
             Identitas &amp; sekolah
           </p>
-          <h2 className="mt-1 text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+          <h2 className="mt-1 text-xl font-bold tracking-tight text-slate-900">
             Identitasmu dirahasiakan.
           </h2>
-          <p className="mt-1 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+          <p className="mt-1 text-xs leading-relaxed text-slate-500">
             Nama dan kontak wajib diisi agar Tim DUSIS dapat menindaklanjuti laporan. Data ini
             tidak ditampilkan ke publik dan tidak dapat diakses PIC sekolah.
           </p>
@@ -171,10 +171,10 @@ export function LaporForm({
 
       <div className="card space-y-5">
         <div>
-          <p className="text-xs font-bold uppercase tracking-wider text-brand-700 dark:text-brand-300">
+          <p className="text-xs font-bold uppercase tracking-wider text-brand-700">
             Detail kejadian
           </p>
-          <h2 className="mt-1 text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+          <h2 className="mt-1 text-xl font-bold tracking-tight text-slate-900">
             Ceritakan secukupnya. Tidak perlu sempurna.
           </h2>
         </div>
@@ -185,15 +185,15 @@ export function LaporForm({
             {BULLYING_TYPES.map((type) => (
               <label
                 key={type}
-                className="flex cursor-pointer items-center gap-3 rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-sm transition hover:border-brand-300 hover:bg-brand-50/50 has-[:checked]:border-brand-500 has-[:checked]:bg-brand-50 dark:border-slate-700 dark:bg-slate-900 dark:hover:border-brand-600 dark:hover:bg-slate-800 dark:has-[:checked]:border-brand-500 dark:has-[:checked]:bg-brand-950/50"
+                className="flex cursor-pointer items-center gap-3 rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-sm transition hover:border-brand-300 hover:bg-brand-50/50 has-[:checked]:border-brand-500 has-[:checked]:bg-brand-50"
               >
                 <input
                   type="radio"
                   name="bullying_type"
                   value={type}
-                  className="h-4 w-4 border-slate-300 dark:border-slate-600 text-brand-600 focus:ring-brand-500"
+                  className="h-4 w-4 border-slate-300 text-brand-600 focus:ring-brand-500"
                 />
-                <span className="font-medium text-slate-700 dark:text-slate-200">{BULLYING_TYPE_LABELS[type]}</span>
+                <span className="font-medium text-slate-700">{BULLYING_TYPE_LABELS[type]}</span>
               </label>
             ))}
           </div>
@@ -272,14 +272,14 @@ export function LaporForm({
           </p>
         </div>
 
-        <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-4">
+        <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
           <input
             type="checkbox"
             name="consent"
             required
-            className="mt-0.5 h-4 w-4 rounded border-slate-300 dark:border-slate-600 text-brand-600 focus:ring-brand-500"
+            className="mt-0.5 h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500"
           />
-          <span className="text-xs leading-relaxed text-slate-700 dark:text-slate-200">
+          <span className="text-xs leading-relaxed text-slate-700">
             Saya memahami bahwa laporan ini akan diperiksa secara terbatas oleh Tim DUSIS, dapat
             dirujuk ke pihak sekolah atau lembaga terkait, dan bukan merupakan layanan darurat.
           </span>
@@ -297,7 +297,7 @@ export function LaporForm({
           Sudah punya tiket? Lacak di sini
         </Link>
       </div>
-      <p className="text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+      <p className="text-xs leading-relaxed text-slate-500">
         Dengan mengirim laporan, kamu membantu menciptakan sekolah yang lebih aman. Kamu tidak
         sendirian.
       </p>

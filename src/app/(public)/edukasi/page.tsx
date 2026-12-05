@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BULLYING_TYPES, BULLYING_TYPE_LABELS } from "@/lib/constants";
 import { EmergencyCallout } from "@/components/emergency-callout";
+import { SloganBanner } from "@/components/slogan-banner";
 
 export const metadata: Metadata = {
   title: "Edukasi Anti-Bullying",
@@ -29,12 +30,12 @@ export default function EdukasiPage() {
   return (
     <div className="container-page py-8 sm:py-12">
       <div className="mx-auto max-w-4xl">
-        <nav className="text-xs text-slate-500 dark:text-slate-400" aria-label="Breadcrumb">
-          <Link href="/" className="hover:text-brand-700 dark:hover:text-brand-300">
+        <nav className="text-xs text-slate-500" aria-label="Breadcrumb">
+          <Link href="/" className="hover:text-brand-700">
             Beranda
           </Link>
           <span className="mx-2">/</span>
-          <span className="font-semibold text-slate-700 dark:text-slate-200">Edukasi</span>
+          <span className="font-semibold text-slate-700">Edukasi</span>
         </nav>
 
         <div className="mt-4 rounded-3xl bg-gradient-to-br from-brand-900 to-brand-600 p-6 text-white sm:p-10">
@@ -50,7 +51,7 @@ export default function EdukasiPage() {
             perubahan.
           </p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-            <Link href="/lapor" className="btn bg-white text-brand-800 shadow-sm hover:bg-brand-50 dark:bg-brand-600 dark:text-white dark:hover:bg-brand-500">
+            <Link href="/lapor" className="btn bg-white text-brand-800 shadow-sm hover:bg-brand-50">
               Lapor perundungan
             </Link>
             <Link
@@ -62,12 +63,14 @@ export default function EdukasiPage() {
           </div>
         </div>
 
+        <SloganBanner />
+
         <section className="mt-10">
-          <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+          <h2 className="text-2xl font-bold tracking-tight text-slate-900">
             Apa yang dimaksud perundungan?
           </h2>
           <div className="mt-4 card">
-            <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-200">
+            <p className="text-sm leading-relaxed text-slate-700">
               Perundungan (bullying) adalah perilaku yang disengaja untuk menyakiti, merendahkan,
               atau mengintimidasi orang lain, biasanya terjadi berulang dan melibatkan
               ketidakseimbangan kekuatan. Bisa berupa kekerasan fisik, kata-kata, pengucilan
@@ -77,7 +80,7 @@ export default function EdukasiPage() {
               {BULLYING_TYPES.map((type) => (
                 <div
                   key={type}
-                  className="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-3 text-sm font-medium text-slate-700 dark:text-slate-200"
+                  className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-sm font-medium text-slate-700"
                 >
                   {BULLYING_TYPE_LABELS[type]}
                 </div>
@@ -88,11 +91,11 @@ export default function EdukasiPage() {
 
         <section className="mt-10 grid gap-5 lg:grid-cols-2">
           <div className="card">
-            <p className="text-xs font-bold uppercase tracking-wider text-brand-700 dark:text-brand-300">
+            <p className="text-xs font-bold uppercase tracking-wider text-brand-700">
               Jika kamu menjadi korban
             </p>
-            <h2 className="mt-2 text-xl font-bold text-slate-900 dark:text-slate-100">Kamu tidak salah.</h2>
-            <ul className="mt-4 space-y-3 text-sm leading-relaxed text-slate-700 dark:text-slate-200">
+            <h2 className="mt-2 text-xl font-bold text-slate-900">Kamu tidak salah.</h2>
+            <ul className="mt-4 space-y-3 text-sm leading-relaxed text-slate-700">
               {victimSteps.map((step) => (
                 <li key={step} className="flex gap-3">
                   <span className="mt-0.5 h-2 w-2 shrink-0 rounded-full bg-brand-500" />
@@ -103,11 +106,11 @@ export default function EdukasiPage() {
           </div>
 
           <div className="card">
-            <p className="text-xs font-bold uppercase tracking-wider text-brand-700 dark:text-brand-300">
+            <p className="text-xs font-bold uppercase tracking-wider text-brand-700">
               Jika kamu menjadi saksi
             </p>
-            <h2 className="mt-2 text-xl font-bold text-slate-900 dark:text-slate-100">Bystander bisa jadi pembela.</h2>
-            <ul className="mt-4 space-y-3 text-sm leading-relaxed text-slate-700 dark:text-slate-200">
+            <h2 className="mt-2 text-xl font-bold text-slate-900">Bystander bisa jadi pembela.</h2>
+            <ul className="mt-4 space-y-3 text-sm leading-relaxed text-slate-700">
               {witnessSteps.map((step) => (
                 <li key={step} className="flex gap-3">
                   <span className="mt-0.5 h-2 w-2 shrink-0 rounded-full bg-brand-500" />
@@ -119,10 +122,10 @@ export default function EdukasiPage() {
         </section>
 
         <section className="mt-10 card">
-          <p className="text-xs font-bold uppercase tracking-wider text-brand-700 dark:text-brand-300">
+          <p className="text-xs font-bold uppercase tracking-wider text-brand-700">
             Aman di dunia digital
           </p>
-          <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+          <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900">
             Jaga jejak digitalmu dan orang lain.
           </h2>
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -132,7 +135,7 @@ export default function EdukasiPage() {
               "Simpan bukti sebelum memblokir agar proses tindak lanjut lebih mudah.",
               "Ceritakan kepada orang dewasa jika merasa takut atau terus diteror.",
             ].map((item) => (
-              <div key={item} className="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-3.5 text-sm leading-relaxed text-slate-700 dark:text-slate-200">
+              <div key={item} className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-sm leading-relaxed text-slate-700">
                 {item}
               </div>
             ))}
@@ -143,11 +146,11 @@ export default function EdukasiPage() {
           <EmergencyCallout />
         </div>
 
-        <section className="mt-10 rounded-3xl border border-brand-200 bg-brand-50 p-6 sm:p-8 dark:border-brand-900/60 dark:bg-brand-950/40">
-          <h2 className="text-2xl font-bold tracking-tight text-brand-950 dark:text-brand-50">
+        <section className="mt-10 rounded-3xl border border-brand-200 bg-brand-50 p-6 sm:p-8">
+          <h2 className="text-2xl font-bold tracking-tight text-brand-950">
             Sudah ikut sosialisasi? Bantu kami mengevaluasi.
           </h2>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-brand-900/80 dark:text-brand-100/80">
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-brand-900/80">
             Kuesioner singkat ini membantu PK KNPI dan sekolah mengukur pemahaman siswa setelah
             sosialisasi. Jawaban dikumpulkan sebagai data agregat tanpa identitas.
           </p>

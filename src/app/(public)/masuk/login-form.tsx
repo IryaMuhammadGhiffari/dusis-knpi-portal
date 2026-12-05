@@ -45,7 +45,7 @@ export function LoginForm() {
         {pending ? "Memeriksa..." : "Masuk dashboard"}
       </button>
 
-      <p className="text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+      <p className="text-xs leading-relaxed text-slate-500">
         Dengan masuk, kamu menyetujui penggunaan data sesuai kewenangan peran. Jangan bagikan
         kredensial kepada pihak yang tidak berwenang.
       </p>

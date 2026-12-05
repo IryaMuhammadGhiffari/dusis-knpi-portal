@@ -13,17 +13,17 @@ export default async function NewSchoolPage() {
   return (
     <div className="mx-auto max-w-3xl space-y-5">
       <div>
-        <nav className="text-xs text-slate-500 dark:text-slate-400" aria-label="Breadcrumb">
-          <Link href="/dashboard/sekolah" className="hover:text-brand-700 dark:hover:text-brand-300">
+        <nav className="text-xs text-slate-500" aria-label="Breadcrumb">
+          <Link href="/dashboard/sekolah" className="hover:text-brand-700">
             Sekolah
           </Link>
           <span className="mx-2">/</span>
-          <span className="font-semibold text-slate-700 dark:text-slate-200">Tambah</span>
+          <span className="font-semibold text-slate-700">Tambah</span>
         </nav>
-        <h1 className="mt-2 text-2xl font-black tracking-tight text-slate-900 dark:text-slate-100 sm:text-3xl">
+        <h1 className="mt-2 text-2xl font-black tracking-tight text-slate-900 sm:text-3xl">
           Tambah sekolah sasaran
         </h1>
-        <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
+        <p className="mt-1 text-sm text-slate-600">
           Lengkapi data sekolah, PIC, dan jadwal kunjungan. Tautan QR dibuat otomatis dari slug.
         </p>
       </div>

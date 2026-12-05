@@ -28,14 +28,14 @@ export function KuesionerForm({
 
   if (state.ok) {
     return (
-      <div className="card border-emerald-200 bg-emerald-50/60 dark:border-emerald-900 dark:bg-emerald-950/30">
-        <p className="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
+      <div className="card border-emerald-200 bg-emerald-50/60">
+        <p className="text-xs font-bold uppercase tracking-wider text-emerald-700">
           Kuesioner terkirim
         </p>
-        <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+        <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900">
           Terima kasih sudah berpartisipasi.
         </h2>
-        <p className="mt-2 text-sm leading-relaxed text-slate-700 dark:text-slate-200">
+        <p className="mt-2 text-sm leading-relaxed text-slate-700">
           Jawabanmu membantu sekolah dan PK KNPI mengevaluasi sosialisasi. Data disimpan sebagai
           agregat dan tidak menampilkan identitasmu.
         </p>
@@ -69,10 +69,10 @@ export function KuesionerForm({
 
       <div className="card space-y-4">
         <div>
-          <p className="text-xs font-bold uppercase tracking-wider text-brand-700 dark:text-brand-300">
+          <p className="text-xs font-bold uppercase tracking-wider text-brand-700">
             Data responden
           </p>
-          <h2 className="mt-1 text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+          <h2 className="mt-1 text-xl font-bold tracking-tight text-slate-900">
             Tanpa nama, hanya konteks sekolah.
           </h2>
         </div>
@@ -114,38 +114,38 @@ export function KuesionerForm({
 
       <div className="card space-y-6">
         <div>
-          <p className="text-xs font-bold uppercase tracking-wider text-brand-700 dark:text-brand-300">
+          <p className="text-xs font-bold uppercase tracking-wider text-brand-700">
             Evaluasi pemahaman
           </p>
-          <h2 className="mt-1 text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+          <h2 className="mt-1 text-xl font-bold tracking-tight text-slate-900">
             Pilih jawaban yang paling sesuai.
           </h2>
-          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+          <p className="mt-1 text-xs text-slate-500">
             Skala 1 = sangat tidak setuju, 5 = sangat setuju.
           </p>
         </div>
 
         {QUESTIONNAIRE_ITEMS.map((item, index) => (
-          <fieldset key={item.key} className="border-t border-slate-100 pt-5 first:border-t-0 first:pt-0 dark:border-slate-800">
-            <legend className="text-sm font-semibold leading-relaxed text-slate-800 dark:text-slate-200">
+          <fieldset key={item.key} className="border-t border-slate-100 pt-5 first:border-t-0 first:pt-0">
+            <legend className="text-sm font-semibold leading-relaxed text-slate-800">
               {index + 1}. {item.label}
             </legend>
             <div className="mt-3 grid gap-2 sm:grid-cols-5">
               {scale.map((option) => (
                 <label
                   key={option.value}
-                  className="flex cursor-pointer items-center gap-2 rounded-xl border border-slate-200 px-3 py-2 text-xs transition hover:border-brand-300 hover:bg-brand-50/50 has-[:checked]:border-brand-500 has-[:checked]:bg-brand-50 dark:border-slate-700 dark:hover:border-brand-600 dark:hover:bg-slate-800 dark:has-[:checked]:border-brand-500 dark:has-[:checked]:bg-brand-950/50 sm:flex-col sm:gap-1 sm:py-3 sm:text-center"
+                  className="flex cursor-pointer items-center gap-2 rounded-xl border border-slate-200 px-3 py-2 text-xs transition hover:border-brand-300 hover:bg-brand-50/50 has-[:checked]:border-brand-500 has-[:checked]:bg-brand-50 sm:flex-col sm:gap-1 sm:py-3 sm:text-center"
                 >
                   <input
                     type="radio"
                     name={item.key}
                     value={option.value}
                     required
-                    className="h-4 w-4 border-slate-300 dark:border-slate-600 text-brand-600 focus:ring-brand-500"
+                    className="h-4 w-4 border-slate-300 text-brand-600 focus:ring-brand-500"
                   />
                   <span>
-                    <span className="block font-black text-slate-900 dark:text-slate-100">{option.value}</span>
-                    <span className="block text-[10px] leading-tight text-slate-500 dark:text-slate-400">
+                    <span className="block font-black text-slate-900">{option.value}</span>
+                    <span className="block text-[10px] leading-tight text-slate-500">
                       {option.label}
                     </span>
                   </span>
@@ -156,7 +156,7 @@ export function KuesionerForm({
           </fieldset>
         ))}
 
-        <div className="border-t border-slate-100 pt-5 dark:border-slate-800">
+        <div className="border-t border-slate-100 pt-5">
           <label className="label" htmlFor="feedback">
             Masukan untuk sosialisasi (opsional)
           </label>

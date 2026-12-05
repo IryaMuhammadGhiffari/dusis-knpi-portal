@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { BULLYING_TYPES, BULLYING_TYPE_LABELS } from "@/lib/constants";
 import { EmergencyCallout } from "@/components/emergency-callout";
+import { PengurusCard } from "@/components/pengurus-card";
+import { pengurus } from "@/data/pengurus";
 
 const steps = [
   {
@@ -20,7 +22,7 @@ const steps = [
 export default function HomePage() {
   return (
     <>
-      <section className="relative overflow-hidden border-b border-slate-200 dark:border-slate-700 bg-gradient-to-br from-blue-950 via-blue-800 to-blue-600">
+      <section className="relative overflow-hidden border-b border-slate-200 bg-gradient-to-br from-blue-950 via-blue-800 to-blue-600">
         <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-white/10 blur-2xl" />
         <div className="absolute -bottom-32 left-1/3 h-80 w-80 rounded-full bg-brand-300/20 blur-3xl" />
         <div className="container-page relative grid gap-10 py-14 sm:py-20 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
@@ -40,7 +42,7 @@ export default function HomePage() {
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <Link
                 href="/lapor"
-                className="btn bg-white px-5 py-3 text-brand-800 shadow-lg shadow-brand-950/20 hover:bg-brand-50 dark:bg-brand-600 dark:text-white dark:hover:bg-brand-500"
+                className="btn bg-white px-5 py-3 text-brand-800 shadow-lg shadow-brand-950/20 hover:bg-brand-50"
               >
                 Lapor Sekarang
               </Link>
@@ -61,22 +63,22 @@ export default function HomePage() {
               Komitmen layanan
             </p>
             <div className="mt-4 space-y-4">
-              <div className="rounded-2xl bg-white dark:bg-slate-900 p-4">
-                <p className="text-sm font-bold text-slate-900 dark:text-slate-100">Kerahasiaan lebih dulu</p>
-                <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+              <div className="rounded-2xl bg-white p-4">
+                <p className="text-sm font-bold text-slate-900">Kerahasiaan lebih dulu</p>
+                <p className="mt-1 text-xs leading-relaxed text-slate-600">
                   Identitasmu dirahasiakan: hanya Tim DUSIS yang berwenang yang dapat melihatnya.
                   Kontak disimpan terenkripsi.
                 </p>
               </div>
-              <div className="rounded-2xl bg-white dark:bg-slate-900 p-4">
-                <p className="text-sm font-bold text-slate-900 dark:text-slate-100">Akses berbasis peran</p>
-                <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+              <div className="rounded-2xl bg-white p-4">
+                <p className="text-sm font-bold text-slate-900">Akses berbasis peran</p>
+                <p className="mt-1 text-xs leading-relaxed text-slate-600">
                   Panitia kunjungan, PIC sekolah, dan Tim DUSIS memiliki batas akses yang berbeda.
                 </p>
               </div>
-              <div className="rounded-2xl bg-white dark:bg-slate-900 p-4">
-                <p className="text-sm font-bold text-slate-900 dark:text-slate-100">Bisa dipantau tanpa membuka identitas</p>
-                <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+              <div className="rounded-2xl bg-white p-4">
+                <p className="text-sm font-bold text-slate-900">Bisa dipantau tanpa membuka identitas</p>
+                <p className="mt-1 text-xs leading-relaxed text-slate-600">
                   Simpan kode tiket unik untuk melihat progres penanganan kapan saja.
                 </p>
               </div>
@@ -91,7 +93,7 @@ export default function HomePage() {
 
       <section className="container-page py-14 sm:py-20">
         <div className="max-w-2xl">
-          <p className="text-xs font-bold uppercase tracking-wider text-brand-700 dark:text-brand-300">Tentang DUSIS</p>
+          <p className="text-xs font-bold uppercase tracking-wider text-brand-700">Tentang DUSIS</p>
           <h2 className="section-title mt-2">Satu pintu untuk didengar dan dilindungi.</h2>
           <p className="section-subtitle">
             DUSIS adalah kanal pengaduan perundungan yang dikelola PK KNPI Kecamatan Pasirjambu
@@ -116,21 +118,21 @@ export default function HomePage() {
             },
           ].map((item, index) => (
             <div key={item.title} className="card">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-sm font-black text-brand-700 dark:bg-brand-950/60 dark:text-brand-300">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-sm font-black text-brand-700">
                 0{index + 1}
               </span>
-              <h3 className="mt-4 text-lg font-bold text-slate-900 dark:text-slate-100">{item.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">{item.body}</p>
+              <h3 className="mt-4 text-lg font-bold text-slate-900">{item.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">{item.body}</p>
             </div>
           ))}
         </div>
       </section>
 
-      <section className="border-y border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
+      <section className="border-y border-slate-200 bg-white">
         <div className="container-page py-14 sm:py-20">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div className="max-w-2xl">
-              <p className="text-xs font-bold uppercase tracking-wider text-brand-700 dark:text-brand-300">
+              <p className="text-xs font-bold uppercase tracking-wider text-brand-700">
                 Jenis perundungan
               </p>
               <h2 className="section-title mt-2">Kenali bentuknya, jangan diamkan.</h2>
@@ -148,10 +150,10 @@ export default function HomePage() {
             {BULLYING_TYPES.map((type) => (
               <div
                 key={type}
-                className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-4 transition hover:border-brand-200 hover:bg-brand-50 dark:border-slate-700 dark:bg-slate-800 dark:hover:border-brand-700 dark:hover:bg-slate-700"
+                className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-4 transition hover:border-brand-200 hover:bg-brand-50"
               >
-                <p className="text-sm font-bold text-slate-900 dark:text-slate-100">{BULLYING_TYPE_LABELS[type]}</p>
-                <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                <p className="text-sm font-bold text-slate-900">{BULLYING_TYPE_LABELS[type]}</p>
+                <p className="mt-1 text-xs leading-relaxed text-slate-600">
                   {type === "fisik" && "Dipukul, didorong, ditendang, atau dirusak barangnya."}
                   {type === "verbal" && "Diejek, dihina, dipanggil dengan julukan menyakitkan."}
                   {type === "pengucilan" && "Sengaja dijauhi, tidak diajak, atau dikeluarkan dari kelompok."}
@@ -168,13 +170,13 @@ export default function HomePage() {
       <section id="kerahasiaan" className="container-page py-14 sm:py-20">
         <div className="grid gap-6 lg:grid-cols-2">
           <div className="card">
-            <p className="text-xs font-bold uppercase tracking-wider text-brand-700 dark:text-brand-300">
+            <p className="text-xs font-bold uppercase tracking-wider text-brand-700">
               Kerahasiaan data
             </p>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+            <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900">
               Kamu tetap punya kendali atas ceritamu.
             </h2>
-            <ul className="mt-5 space-y-3 text-sm leading-relaxed text-slate-700 dark:text-slate-200">
+            <ul className="mt-5 space-y-3 text-sm leading-relaxed text-slate-700">
               {[
                 "Identitasmu dirahasiakan: hanya Tim DUSIS yang berwenang yang dapat melihatnya.",
                 "Kontak dienkripsi dan hanya dapat dibuka oleh Tim DUSIS yang berwenang.",
@@ -184,7 +186,7 @@ export default function HomePage() {
                 "Akses dashboard dibatasi login, peran, sesi kedaluwarsa, dan proteksi CSRF.",
               ].map((item) => (
                 <li key={item} className="flex gap-3">
-                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-[11px] font-black text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-[11px] font-black text-emerald-700">
                     ✓
                   </span>
                   <span>{item}</span>
@@ -194,13 +196,13 @@ export default function HomePage() {
           </div>
 
           <div id="batasan" className="card">
-            <p className="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300">
+            <p className="text-xs font-bold uppercase tracking-wider text-amber-700">
               Batasan layanan
             </p>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+            <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900">
               DUSIS membantu, bukan menggantikan layanan darurat.
             </h2>
-            <ul className="mt-5 space-y-3 text-sm leading-relaxed text-slate-700 dark:text-slate-200">
+            <ul className="mt-5 space-y-3 text-sm leading-relaxed text-slate-700">
               {[
                 "DUSIS bukan layanan darurat. Jika ada ancaman langsung, hubungi 112 atau pihak berwenang.",
                 "DUSIS bukan pengganti pendampingan psikologis, hukum, atau medis profesional.",
@@ -210,7 +212,7 @@ export default function HomePage() {
                 "Dalam situasi berisiko tinggi, tim dapat melibatkan orang tua, guru BK, atau lembaga terkait.",
               ].map((item) => (
                 <li key={item} className="flex gap-3">
-                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-amber-100 text-[11px] font-black text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
+                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-amber-100 text-[11px] font-black text-amber-800">
                     !
                   </span>
                   <span>{item}</span>
@@ -221,22 +223,22 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="border-y border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
+      <section className="border-y border-slate-200 bg-white">
         <div className="container-page py-14 sm:py-20">
           <div className="max-w-2xl">
-            <p className="text-xs font-bold uppercase tracking-wider text-brand-700 dark:text-brand-300">
+            <p className="text-xs font-bold uppercase tracking-wider text-brand-700">
               Cara melapor
             </p>
             <h2 className="section-title mt-2">Tiga langkah, tanpa ribet.</h2>
           </div>
           <div className="mt-8 grid gap-4 md:grid-cols-3">
             {steps.map((step, index) => (
-              <div key={step.title} className="relative rounded-2xl border border-slate-200 dark:border-slate-700 p-5">
+              <div key={step.title} className="relative rounded-2xl border border-slate-200 p-5">
                 <span className="absolute -top-3 left-5 rounded-full bg-brand-600 px-3 py-1 text-xs font-black text-white">
                   Langkah {index + 1}
                 </span>
-                <h3 className="mt-3 text-lg font-bold text-slate-900 dark:text-slate-100">{step.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">{step.body}</p>
+                <h3 className="mt-3 text-lg font-bold text-slate-900">{step.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">{step.body}</p>
               </div>
             ))}
           </div>
@@ -248,6 +250,24 @@ export default function HomePage() {
               Baca materi edukasi
             </Link>
           </div>
+        </div>
+      </section>
+
+      <section className="container-page py-14 sm:py-20">
+        <div className="max-w-2xl">
+          <p className="text-xs font-bold uppercase tracking-wider text-brand-700">
+            Tim Penyelenggara
+          </p>
+          <h2 className="section-title mt-2">Bersama menjaga ruang aman bagi pelajar.</h2>
+          <p className="section-subtitle">
+            Program DUSIS &amp; KNPI Goes to School Pasirjambu diselenggarakan oleh pengurus KNPI
+            yang berkomitmen mendorong lingkungan sekolah yang aman dan bebas perundungan.
+          </p>
+        </div>
+        <div className="mt-8 grid gap-6 sm:grid-cols-2">
+          {pengurus.map((person) => (
+            <PengurusCard key={person.role} person={person} />
+          ))}
         </div>
       </section>
 
@@ -267,7 +287,7 @@ export default function HomePage() {
               </p>
             </div>
             <div className="flex flex-col gap-3 sm:flex-row">
-              <Link href="/masuk" className="btn bg-white px-5 py-3 text-slate-900 hover:bg-slate-100 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-200">
+              <Link href="/masuk" className="btn bg-white px-5 py-3 text-slate-900 hover:bg-slate-100">
                 Masuk dashboard
               </Link>
               <Link

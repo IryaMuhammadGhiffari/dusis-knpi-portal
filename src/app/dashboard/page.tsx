@@ -48,13 +48,13 @@ export default async function DashboardPage({
 
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
         <div>
-          <p className="text-xs font-bold uppercase tracking-wider text-brand-700 dark:text-brand-300">
+          <p className="text-xs font-bold uppercase tracking-wider text-brand-700">
             {ROLE_LABELS[session.user.role]}
           </p>
-          <h1 className="mt-1 text-2xl font-black tracking-tight text-slate-900 dark:text-slate-100 sm:text-3xl">
+          <h1 className="mt-1 text-2xl font-black tracking-tight text-slate-900 sm:text-3xl">
             Selamat datang, {session.user.name.split(" ")[0]}.
           </h1>
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
+          <p className="mt-1 text-sm text-slate-600">
             {scope !== null
               ? `Ringkasan khusus ${session.user.school_name ?? "sekolah Anda"}.`
               : "Ringkasan operasional program DUSIS & KNPI Pasirjambu Goes to School."}
@@ -77,7 +77,7 @@ export default async function DashboardPage({
           <div key={stat.label} className="stat-card">
             <p className="stat-label">{stat.label}</p>
             <p className="stat-value">{formatNumber(stat.value)}</p>
-            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{stat.hint}</p>
+            <p className="mt-1 text-xs text-slate-500">{stat.hint}</p>
           </div>
         ))}
       </div>
@@ -86,10 +86,10 @@ export default async function DashboardPage({
         <div className="card">
           <div className="flex items-center justify-between gap-3">
             <div>
-              <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">
+              <h2 className="text-lg font-bold text-slate-900">
                 {canViewReportList ? "Laporan terbaru" : "Akses laporan"}
               </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-slate-500">
                 {isManager
                   ? "Menampilkan laporan terbaru sesuai kewenangan."
                   : canViewReportList
@@ -105,28 +105,28 @@ export default async function DashboardPage({
           </div>
 
           {!canViewReportList ? (
-            <div className="mt-5 rounded-xl border border-indigo-200 bg-indigo-50 dark:bg-indigo-950/30 p-5 text-sm leading-relaxed text-indigo-900 dark:text-indigo-200">
+            <div className="mt-5 rounded-xl border border-indigo-200 bg-indigo-50 p-5 text-sm leading-relaxed text-indigo-900">
               Untuk melindungi privasi siswa, isi laporan hanya dapat diakses oleh Tim DUSIS,
               Super Admin, dan PIC sekolah terkait. Anda tetap dapat mengelola data sekolah,
               kunjungan, dan rekap agregat.
             </div>
           ) : recentReports.length === 0 ? (
-            <div className="mt-5 rounded-xl border border-dashed border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 p-6 text-center text-sm text-slate-500 dark:text-slate-400">
+            <div className="mt-5 rounded-xl border border-dashed border-slate-300 bg-slate-50 p-6 text-center text-sm text-slate-500">
               Belum ada laporan masuk.
             </div>
           ) : (
-            <div className="mt-4 divide-y divide-slate-100 dark:divide-slate-800">
+            <div className="mt-4 divide-y divide-slate-100">
               {recentReports.map((report) => (
                 <Link
                   key={report.id}
                   href={`/dashboard/laporan/${report.id}`}
-                  className="flex flex-col gap-2 rounded-lg px-1 py-3 transition hover:bg-slate-50 dark:hover:bg-slate-800 sm:flex-row sm:items-center sm:justify-between"
+                  className="flex flex-col gap-2 rounded-lg px-1 py-3 transition hover:bg-slate-50 sm:flex-row sm:items-center sm:justify-between"
                 >
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-semibold text-slate-900 dark:text-slate-100">
+                    <p className="truncate text-sm font-semibold text-slate-900">
                       {BULLYING_TYPE_LABELS[report.bullying_type]} · {report.school_name ?? "Sekolah tidak disebutkan"}
                     </p>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">
+                    <p className="text-xs text-slate-500">
                       {formatDateTime(report.created_at)} · tiket ••••-{report.ticket_hint}
                       
                     </p>
@@ -140,16 +140,16 @@ export default async function DashboardPage({
 
         <div className="space-y-5">
           <div className="card">
-            <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">Kunjungan berikutnya</h2>
+            <h2 className="text-lg font-bold text-slate-900">Kunjungan berikutnya</h2>
             {recap.upcomingVisits.length === 0 ? (
-              <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">Tidak ada jadwal kunjungan mendatang.</p>
+              <p className="mt-3 text-sm text-slate-500">Tidak ada jadwal kunjungan mendatang.</p>
             ) : (
               <ul className="mt-3 space-y-3">
                 {recap.upcomingVisits.map((visit) => (
-                  <li key={visit.id} className="rounded-xl border border-slate-200 dark:border-slate-700 p-3">
-                    <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">{visit.name}</p>
+                  <li key={visit.id} className="rounded-xl border border-slate-200 p-3">
+                    <p className="text-sm font-semibold text-slate-900">{visit.name}</p>
                     <div className="mt-1 flex flex-wrap items-center gap-2">
-                      <span className="text-xs text-slate-500 dark:text-slate-400">{formatDate(visit.visit_date)}</span>
+                      <span className="text-xs text-slate-500">{formatDate(visit.visit_date)}</span>
                       <VisitStatusBadge status={visit.visit_status as any} />
                     </div>
                   </li>
@@ -159,23 +159,23 @@ export default async function DashboardPage({
           </div>
 
           <div className="card">
-            <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">Evaluasi pemahaman</h2>
+            <h2 className="text-lg font-bold text-slate-900">Evaluasi pemahaman</h2>
             <div className="mt-3 flex items-end gap-2">
-              <span className="text-4xl font-black tracking-tight text-brand-700 dark:text-brand-300">
+              <span className="text-4xl font-black tracking-tight text-brand-700">
                 {recap.questionnaires.average.toFixed(2)}
               </span>
-              <span className="pb-1 text-xs text-slate-500 dark:text-slate-400">/ 5.00</span>
+              <span className="pb-1 text-xs text-slate-500">/ 5.00</span>
             </div>
-            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+            <p className="mt-1 text-xs text-slate-500">
               Rata-rata dari {formatNumber(recap.questionnaires.total)} responden.
             </p>
-            <Link href="/dashboard/rekap" className="mt-4 inline-block text-xs font-bold text-brand-700 dark:text-brand-300 hover:underline">
+            <Link href="/dashboard/rekap" className="mt-4 inline-block text-xs font-bold text-brand-700 hover:underline">
               Lihat rincian evaluasi &rarr;
             </Link>
           </div>
 
           {isManager && canViewSensitiveReportData(session.user.role) && (
-            <div className="rounded-2xl border border-indigo-200 bg-indigo-50 dark:bg-indigo-950/30 p-4 text-xs leading-relaxed text-indigo-900 dark:text-indigo-200">
+            <div className="rounded-2xl border border-indigo-200 bg-indigo-50 p-4 text-xs leading-relaxed text-indigo-900">
               <p className="font-bold">Akses data sensitif</p>
               <p className="mt-1">
                 Sebagai {ROLE_LABELS[session.user.role]}, kamu dapat membuka kontak pelapor pada

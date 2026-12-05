@@ -37,7 +37,7 @@ export function SchoolForm({
       {state.error && <div className="alert-error">{state.error}</div>}
 
       <div className="card space-y-4">
-        <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">Identitas sekolah</h2>
+        <h2 className="text-lg font-bold text-slate-900">Identitas sekolah</h2>
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="sm:col-span-2">
@@ -103,7 +103,7 @@ export function SchoolForm({
       </div>
 
       <div className="card space-y-4">
-        <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">PIC / Guru BK</h2>
+        <h2 className="text-lg font-bold text-slate-900">PIC / Guru BK</h2>
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
@@ -151,7 +151,7 @@ export function SchoolForm({
       </div>
 
       <div className="card space-y-4">
-        <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">Kunjungan &amp; sosialisasi</h2>
+        <h2 className="text-lg font-bold text-slate-900">Kunjungan &amp; sosialisasi</h2>
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div>

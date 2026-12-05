@@ -25,12 +25,12 @@ export function DashboardNav({ items }: { items: DashboardNavItem[] }) {
           href={item.href}
           className={`group shrink-0 rounded-xl px-3 py-2.5 text-sm transition lg:shrink ${
             isActive(item.href)
-              ? "bg-brand-50 text-brand-800 dark:bg-brand-950/60 dark:text-brand-200"
-              : "text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-slate-100"
+              ? "bg-brand-50 text-brand-800"
+              : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
           }`}
         >
           <span className="block whitespace-nowrap font-semibold">{item.label}</span>
-          <span className="mt-0.5 hidden text-[11px] leading-tight text-slate-500 dark:text-slate-400 lg:block">
+          <span className="mt-0.5 hidden text-[11px] leading-tight text-slate-500 lg:block">
             {item.description}
           </span>
         </Link>

@@ -45,11 +45,11 @@ export default async function ReportsPage({
   return (
     <div className="space-y-5">
       <div>
-        <p className="text-xs font-bold uppercase tracking-wider text-brand-700 dark:text-brand-300">Tindak lanjut</p>
-        <h1 className="mt-1 text-2xl font-black tracking-tight text-slate-900 dark:text-slate-100 sm:text-3xl">
+        <p className="text-xs font-bold uppercase tracking-wider text-brand-700">Tindak lanjut</p>
+        <h1 className="mt-1 text-2xl font-black tracking-tight text-slate-900 sm:text-3xl">
           Laporan aduan
         </h1>
-        <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
+        <p className="mt-1 text-sm text-slate-600">
           {isManager
             ? "Periksa laporan, catat rujukan, dan perbarui status penanganan."
             : "Anda hanya dapat melihat laporan untuk sekolah Anda. Data kontak pelapor disembunyikan."}
@@ -110,7 +110,7 @@ export default async function ReportsPage({
           </div>
         ) : (
           <div className="flex items-end">
-            <div className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm text-slate-600 dark:text-slate-300">
+            <div className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-600">
               {session.user.school_name ?? "Sekolah Anda"}
             </div>
           </div>
@@ -140,13 +140,13 @@ export default async function ReportsPage({
             {reports.map((report) => (
               <tr key={report.id}>
                 <td className="whitespace-nowrap text-xs">{formatDateTime(report.created_at)}</td>
-                <td className="whitespace-nowrap font-mono text-xs text-slate-500 dark:text-slate-400">
+                <td className="whitespace-nowrap font-mono text-xs text-slate-500">
                   ••••-{report.ticket_hint}
                 </td>
                 <td className="min-w-[180px] text-sm">{report.school_name ?? "Tidak disebutkan"}</td>
                 <td className="whitespace-nowrap text-xs">{BULLYING_TYPE_LABELS[report.bullying_type]}</td>
                 <td className="whitespace-nowrap text-xs">
-                  <span className="badge bg-sky-100 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300">
+                  <span className="badge bg-sky-100 text-sky-700">
                     Identitas terlindungi
                   </span>
                 </td>
@@ -162,7 +162,7 @@ export default async function ReportsPage({
             ))}
             {reports.length === 0 && (
               <tr>
-                <td colSpan={7} className="py-10 text-center text-sm text-slate-500 dark:text-slate-400">
+                <td colSpan={7} className="py-10 text-center text-sm text-slate-500">
                   Tidak ada laporan yang cocok dengan filter.
                 </td>
               </tr>
@@ -171,7 +171,7 @@ export default async function ReportsPage({
         </table>
       </div>
 
-      <p className="text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+      <p className="text-xs leading-relaxed text-slate-500">
         Menampilkan maksimal 300 laporan terbaru. Kode tiket hanya ditampilkan sebagian untuk
         mengurangi risiko penyalahgunaan.
       </p>

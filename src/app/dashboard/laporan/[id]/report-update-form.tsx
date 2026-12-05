@@ -17,8 +17,8 @@ export function ReportUpdateForm({ report, csrf }: { report: Report; csrf: strin
       <input type="hidden" name="report_id" value={report.id} />
 
       <div>
-        <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">Perbarui penanganan</h2>
-        <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+        <h2 className="text-lg font-bold text-slate-900">Perbarui penanganan</h2>
+        <p className="mt-1 text-xs text-slate-500">
           Perubahan akan tercatat pada riwayat dan jejak audit. Hanya Tim DUSIS dan Super Admin
           yang dapat mengubah status.
         </p>

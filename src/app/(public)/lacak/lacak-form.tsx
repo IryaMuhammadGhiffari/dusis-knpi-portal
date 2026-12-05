@@ -46,14 +46,14 @@ export function LacakForm({ initialTicket = "" }: { initialTicket?: string }) {
 
       {state.ok && state.result && (
         <div className="card">
-          <div className="flex flex-col gap-3 border-b border-slate-100 pb-5 dark:border-slate-800 sm:flex-row sm:items-start sm:justify-between">
+          <div className="flex flex-col gap-3 border-b border-slate-100 pb-5 sm:flex-row sm:items-start sm:justify-between">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
                 Status laporan
               </p>
               <div className="mt-2 flex flex-wrap items-center gap-2">
                 <ReportStatusBadge status={state.result.status as ReportStatus} />
-                <span className="text-xs text-slate-500 dark:text-slate-400">
+                <span className="text-xs text-slate-500">
                   Diperbarui {formatDateTime(state.result.updatedAt)}
                 </span>
               </div>
@@ -65,54 +65,54 @@ export function LacakForm({ initialTicket = "" }: { initialTicket?: string }) {
 
           <dl className="mt-5 grid gap-4 text-sm sm:grid-cols-2">
             <div>
-              <dt className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Tiket</dt>
-              <dd className="mt-1 font-mono font-bold text-slate-900 dark:text-slate-100">••••-{state.result.ticketHint}</dd>
+              <dt className="text-xs font-semibold uppercase tracking-wider text-slate-500">Tiket</dt>
+              <dd className="mt-1 font-mono font-bold text-slate-900">••••-{state.result.ticketHint}</dd>
             </div>
             <div>
-              <dt className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Sekolah</dt>
-              <dd className="mt-1 font-medium text-slate-900 dark:text-slate-100">
+              <dt className="text-xs font-semibold uppercase tracking-wider text-slate-500">Sekolah</dt>
+              <dd className="mt-1 font-medium text-slate-900">
                 {state.result.schoolName ?? "Tidak disebutkan"}
               </dd>
             </div>
             <div>
-              <dt className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <dt className="text-xs font-semibold uppercase tracking-wider text-slate-500">
                 Jenis perundungan
               </dt>
-              <dd className="mt-1 font-medium text-slate-900 dark:text-slate-100">
+              <dd className="mt-1 font-medium text-slate-900">
                 {BULLYING_TYPE_LABELS[state.result.type as BullyingType] ?? state.result.type}
               </dd>
             </div>
             <div>
-              <dt className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <dt className="text-xs font-semibold uppercase tracking-wider text-slate-500">
                 Tanggal kejadian
               </dt>
-              <dd className="mt-1 font-medium text-slate-900 dark:text-slate-100">
+              <dd className="mt-1 font-medium text-slate-900">
                 {formatDate(state.result.incidentDate)}
               </dd>
             </div>
             <div>
-              <dt className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <dt className="text-xs font-semibold uppercase tracking-wider text-slate-500">
                 Dikirim
               </dt>
-              <dd className="mt-1 font-medium text-slate-900 dark:text-slate-100">{formatDateTime(state.result.createdAt)}</dd>
+              <dd className="mt-1 font-medium text-slate-900">{formatDateTime(state.result.createdAt)}</dd>
             </div>
           </dl>
 
           <div className="mt-6">
-            <p className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
               Riwayat status
             </p>
             <ol className="mt-3 space-y-3">
               {state.result.timeline.map((entry, index) => (
                 <li key={`${entry.status}-${index}`} className="flex gap-3">
-                  <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-100 text-[10px] font-black text-brand-700 dark:bg-brand-950/60 dark:text-brand-300">
+                  <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-100 text-[10px] font-black text-brand-700">
                     {index + 1}
                   </span>
                   <div>
-                    <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                    <p className="text-sm font-semibold text-slate-900">
                       {REPORT_STATUS_LABELS[entry.status as ReportStatus] ?? entry.status}
                     </p>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">{formatDateTime(entry.createdAt)}</p>
+                    <p className="text-xs text-slate-500">{formatDateTime(entry.createdAt)}</p>
                   </div>
                 </li>
               ))}
