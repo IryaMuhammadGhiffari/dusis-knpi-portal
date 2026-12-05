@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Lacak Tiket Laporan",
   description:
     "Pantau status tindak lanjut laporan DUSIS menggunakan kode tiket tanpa membuka identitas.",
+  alternates: { canonical: "/lacak" },
 };
 
 export default async function LacakPage({
@@ -17,7 +18,7 @@ export default async function LacakPage({
   const initialTicket = typeof params.tiket === "string" ? params.tiket.slice(0, 20) : "";
 
   return (
-    <div className="container-page py-8 sm:py-12">
+    <div className="container-page fade-in py-8 sm:py-12">
       <div className="mx-auto max-w-2xl">
         <nav className="text-xs text-slate-500" aria-label="Breadcrumb">
           <Link href="/" className="hover:text-brand-700">

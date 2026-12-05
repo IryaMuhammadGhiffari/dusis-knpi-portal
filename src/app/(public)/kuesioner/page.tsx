@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   title: "Kuesioner Evaluasi Sosialisasi",
   description:
     "Kuesioner evaluasi pemahaman siswa pasca-sosialisasi anti-bullying DUSIS KNPI Pasirjambu.",
+  alternates: { canonical: "/kuesioner" },
 };
 
 export default async function KuesionerPage({
@@ -24,7 +25,7 @@ export default async function KuesionerPage({
       : undefined;
 
   return (
-    <div className="container-page py-8 sm:py-12">
+    <div className="container-page fade-in py-8 sm:py-12">
       <div className="mx-auto max-w-3xl">
         <nav className="text-xs text-slate-500" aria-label="Breadcrumb">
           <Link href="/" className="hover:text-brand-700">

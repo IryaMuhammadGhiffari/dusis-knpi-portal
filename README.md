@@ -1,4 +1,4 @@
-# DUSIS & KNPI Pasirjambu Goes to School Portal
+﻿# DUSIS & KNPI Pasirjambu Goes to School Portal
 
 Portal pengaduan perundungan dan operasional sosialisasi **PK KNPI Kecamatan Pasirjambu** untuk 22 sekolah sasaran SMP/MTs dan SMA/SMK/MA.
 
@@ -12,7 +12,7 @@ Fokus: **keamanan data siswa, privasi pelapor, dan kemudahan operasional panitia
 - **TypeScript**, **Vitest**
 - QR code dengan `qrcode`
 
-> Pilihan SQLite membuat proyek langsung dapat dijalankan secara lokal. Untuk produksi berskala besar, lihat bagian “Catatan produksi”.
+> Pilihan SQLite membuat proyek langsung dapat dijalankan secara lokal. Untuk produksi berskala besar, lihat bagian â€œCatatan produksiâ€.
 
 ## Prasyarat
 
@@ -168,7 +168,7 @@ tests/                      # Vitest: password, kripto, validasi, rate limit
 - PostgreSQL digunakan sebagai database utama. Pastikan connection string dan SSL diatur dengan benar.
 - Pengiriman email/SMS notifikasi belum disertakan.
 - Lampiran bukti (foto/dokumen) belum disertakan untuk mengurangi risiko data sensitif.
-- Halaman cetak PDF memakai dialog cetak browser (“Simpan sebagai PDF”), bukan generator PDF server.
+- Halaman cetak PDF memakai dialog cetak browser (â€œSimpan sebagai PDFâ€), bukan generator PDF server.
 
 ## Deploy ke Vercel (opsional)
 
@@ -176,10 +176,11 @@ tests/                      # Vitest: password, kripto, validasi, rate limit
 2. Import repository di Vercel.
 3. Set environment variables:
    - `APP_SECRET` = string acak minimal 32 karakter
-   - `APP_URL` = URL Vercel Anda, misalnya `https://nama-proyek.vercel.app`
+   - `NEXT_PUBLIC_SITE_URL` = URL publik produksi, misalnya `https://dusis-knpi-portal.vercel.app` (untuk canonical/OG/sitemap/robots)
    - `DATABASE_URL` = connection string PostgreSQL. Untuk Supabase, gunakan **pooler** (IPv4), misalnya `postgresql://postgres.PROJECT_REF:PASSWORD@aws-1-REGION.pooler.supabase.com:6543/postgres`
    - `DATABASE_SSL` = `true`
-4. Jalankan migrasi & seed sekali sebelum deploy (`npm run db:setup`) — build di Vercel sengaja tidak menjalankan migrasi.
+4. Jalankan migrasi & seed sekali sebelum deploy (`npm run db:setup`) â€” build di Vercel sengaja tidak menjalankan migrasi.
 5. Deploy.
 
 > Host direct Supabase (`db.<ref>.supabase.co`) hanya menyediakan IPv6 dan tidak dapat dijangkau dari runtime Vercel. Selalu pakai host pooler dengan port `6543` untuk deployment Vercel.
+

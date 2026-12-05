@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: "Edukasi Anti-Bullying",
   description:
     "Materi singkat mengenali perundungan, cara membantu teman, dan langkah aman melapor melalui DUSIS.",
+  alternates: { canonical: "/edukasi" },
 };
 
 const victimSteps = [
@@ -65,7 +66,7 @@ export default function EdukasiPage() {
 
         <SloganBanner />
 
-        <section className="mt-10">
+        <section className="mt-10" data-reveal>
           <h2 className="text-2xl font-bold tracking-tight text-slate-900">
             Apa yang dimaksud perundungan?
           </h2>
@@ -89,7 +90,7 @@ export default function EdukasiPage() {
           </div>
         </section>
 
-        <section className="mt-10 grid gap-5 lg:grid-cols-2">
+        <section className="mt-10 grid gap-5 lg:grid-cols-2" data-reveal>
           <div className="card">
             <p className="text-xs font-bold uppercase tracking-wider text-brand-700">
               Jika kamu menjadi korban
@@ -121,7 +122,7 @@ export default function EdukasiPage() {
           </div>
         </section>
 
-        <section className="mt-10 card">
+        <section className="mt-10 card" data-reveal>
           <p className="text-xs font-bold uppercase tracking-wider text-brand-700">
             Aman di dunia digital
           </p>
@@ -146,7 +147,7 @@ export default function EdukasiPage() {
           <EmergencyCallout />
         </div>
 
-        <section className="mt-10 rounded-3xl border border-brand-200 bg-brand-50 p-6 sm:p-8">
+        <section className="mt-10 rounded-3xl border border-brand-200 bg-gradient-to-br from-brand-50 via-white to-amber-50 p-6 sm:p-8" data-reveal>
           <h2 className="text-2xl font-bold tracking-tight text-brand-950">
             Sudah ikut sosialisasi? Bantu kami mengevaluasi.
           </h2>

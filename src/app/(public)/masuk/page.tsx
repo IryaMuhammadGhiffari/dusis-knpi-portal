@@ -25,7 +25,7 @@ export default async function MasukPage() {
   const showDemo = process.env.NODE_ENV !== "production";
 
   return (
-    <div className="container-page py-10 sm:py-16">
+    <div className="container-page fade-in py-10 sm:py-16">
       <div className="mx-auto grid max-w-4xl gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
         <div>
           <p className="text-xs font-bold uppercase tracking-wider text-brand-700">

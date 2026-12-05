@@ -10,7 +10,7 @@ export function SloganBanner() {
   const [broken, setBroken] = useState(false);
 
   return (
-    <section className="mt-10" aria-label="Slogan program">
+    <section className="mt-10 fade-in" aria-label="Slogan program">
       <div className="relative overflow-hidden rounded-3xl border border-brand-200 shadow-sm">
         <div className="relative aspect-[4/3] w-full sm:aspect-[16/9]">
           {!broken ? (

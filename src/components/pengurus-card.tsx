@@ -8,8 +8,12 @@ export function PengurusCard({ person }: { person: Pengurus }) {
   const [broken, setBroken] = useState(false);
   const initials = getInitials(person.name);
 
+  const accent =
+    person.role.includes("DPD") ? "from-brand-600 to-sky-400" : "from-amber-400 to-orange-400";
+
   return (
     <article className="card overflow-hidden p-0">
+      <div className={`h-1.5 w-full bg-gradient-to-r ${accent}`} />
       <div className="relative aspect-[4/5] w-full bg-gradient-to-br from-brand-100 via-slate-100 to-brand-200">
         {!broken ? (
           <Image

@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   title: "Lapor Perundungan",
   description:
     "Form pengaduan perundungan DUSIS. Tanpa akun, identitas dirahasiakan, dan aman untuk siswa sekolah sasaran di Kecamatan Pasirjambu.",
+  alternates: { canonical: "/lapor" },
 };
 
 export default async function LaporPage({
@@ -24,7 +25,7 @@ export default async function LaporPage({
     : undefined;
 
   return (
-    <div className="container-page py-8 sm:py-12">
+    <div className="container-page fade-in py-8 sm:py-12">
       <div className="mx-auto max-w-3xl">
         <nav className="text-xs text-slate-500" aria-label="Breadcrumb">
           <Link href="/" className="hover:text-brand-700">
